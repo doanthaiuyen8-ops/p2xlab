@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P2X Lab: apps, sound packs, tilesets and data tools</title>
+<meta name="description" content="Everything made by P2X Lab: Windows apps, game sound packs, isometric tilesets, DaVinci Resolve titles, data tools and games.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM2 4h1v1H2zM1 5h1v1H1zM4 6h3v1H4z'/%3E%3C/svg%3E">
+<style>
+/* 1-bit ink on paper, notched pixel windows and dotted rules: the look of Glyphcast. System fonts only. */
+:root { --paper: #fff; --ink: #000; --muted: #595959; --dot: #e4e4e4; }
+@media (prefers-color-scheme: dark) { :root { --paper: #121212; --ink: #e9e9e6; --muted: #a3a39f; --dot: #262626; } }
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 15px/1.55 ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; color: var(--ink); overflow-wrap: break-word;
+  background: conic-gradient(var(--dot) 25%, transparent 0 50%, var(--dot) 0 75%, transparent 0) 0 0 / 4px 4px var(--paper); }
+main { width: min(100% - 32px, 1016px); margin: 0 auto; padding: 40px 0 56px; }
+h1, h2, h3, p { margin: 0; font-size: 1em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.win { background: var(--paper); box-shadow: 0 -1px 0 0 var(--ink), 0 1px 0 0 var(--ink), -1px 0 0 0 var(--ink), 1px 0 0 0 var(--ink), 3px 3px 0 -1px var(--ink); }
+.win > header { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 6px; border-bottom: 1px solid var(--ink); }
+.box { flex: none; width: 11px; height: 11px; border: 1px solid var(--ink); }
+.stripe { flex: 1; min-width: 12px; height: 11px; background: repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 2px); }
+header h3, header .label { flex: none; max-width: 86%; padding: 0 6px; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hero .in { padding: 32px 28px 28px; }
+.logo { display: block; width: 296px; max-width: 100%; height: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.intro { margin-top: 24px; font-size: 17px; max-width: 56ch; }
+nav { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; text-transform: uppercase; letter-spacing: .08em; }
+form { margin-top: 24px; display: flex; gap: 10px; border: 1px solid var(--ink); padding: 9px 12px; }
+form:focus-within { outline: 1px solid var(--ink); }
+input { flex: 1; min-width: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; padding: 0; outline: none; }
+input::placeholder { color: var(--muted); opacity: 1; }
+#say { white-space: pre-wrap; overflow-x: auto; }
+#say:not(:empty) { margin-top: 14px; }
+section { margin-top: 48px; scroll-margin-top: 16px; }
+h2 { border-bottom: 1px dotted var(--ink); margin-bottom: 24px; }
+h2 span { display: inline-block; padding: 3px 12px; background: var(--ink); color: var(--paper); text-transform: uppercase; letter-spacing: .08em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, 320px); gap: 28px; }
+article { display: flex; flex-direction: column; width: 320px; max-width: 100%; scroll-margin: 60px; }
+.shot, .shot:hover { display: block; aspect-ratio: 4 / 3; border-bottom: 1px solid var(--ink); background: #000; }
+.shot img { display: block; width: 100%; height: 100%; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; }
+.price { font-weight: 700; }
+.links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.main { padding: 5px 12px; background: var(--ink); color: var(--paper); text-decoration: none; }
+.main:hover { background: var(--paper); color: var(--ink); outline: 1px solid var(--ink); }
+.soon { color: var(--muted); }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px dotted var(--ink); }
+footer p { display: inline; background: var(--paper); }
+@media (max-width: 719px) { main { padding-top: 20px; } .hero .in { padding: 24px 18px 20px; } .grid { justify-content: center; } }
+@media (max-width: 351px) { .grid { grid-template-columns: 100%; } }
+</style>
+</head>
+<body>
+<main>
+<div class="win hero"><header><i class="box"></i><span class="label">p2x-lab</span><i class="stripe"></i></header><div class="in">
+<h1><svg class="logo" viewBox="0 0 33 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM5 1h1v1h-1zM8 1h1v1h-1zM8 2h1v1h-1zM7 3h1v1h-1zM6 4h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 0h1v1h-1zM14 0h1v1h-1zM10 1h1v1h-1zM14 1h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM12 3h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM19 0h1v1h-1zM19 1h1v1h-1zM19 2h1v1h-1zM19 3h1v1h-1zM19 4h1v1h-1zM19 5h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM24 1h1v1h-1zM27 1h1v1h-1zM24 2h1v1h-1zM27 2h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM24 4h1v1h-1zM27 4h1v1h-1zM24 5h1v1h-1zM27 5h1v1h-1zM24 6h1v1h-1zM27 6h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM29 1h1v1h-1zM32 1h1v1h-1zM29 2h1v1h-1zM32 2h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM31 3h1v1h-1zM29 4h1v1h-1zM32 4h1v1h-1zM29 5h1v1h-1zM32 5h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1z"/></svg><span class="sr">P2X Lab</span></h1>
+<p class="intro">Windows apps, sound packs, tilesets, video titles, data tools and games.</p>
+<nav aria-label="Product groups"><a href="#apps">apps</a> <a href="#sounds">sounds</a> <a href="#tiles">tiles</a> <a href="#video">video</a> <a href="#data">data</a> <a href="#games">games</a></nav>
+<form id="prompt" hidden><label for="line">$</label><input id="line" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a name, or help" aria-label="Command" aria-describedby="say"></form>
+<p id="say" role="status"></p>
+</div></div>
+<section id="apps"><h2><span>Windows apps</span></h2>
+<div class="grid">
+<article class="win" id="clipdeck"><header><i class="box"></i><h3>ClipDeck</h3><i class="stripe"></i></header><a class="shot" href="https://apps.microsoft.com/detail/9N28PS8S64GC" tabindex="-1"><img src="img/clipdeck.webp" width="320" height="240" loading="lazy" alt="ClipDeck"></a><div class="body"><p class="price">free</p><p>Video editor with automatic captions, Interview Auto Cut and an audio visualizer. No account, no ads, no watermark. Also manages Panasonic P2 card clips.</p><p class="links"><a class="main" href="https://apps.microsoft.com/detail/9N28PS8S64GC">Microsoft Store</a> <a href="https://doanthaiuyen8-ops.github.io/clipdeck/">Website</a></p></div></article>
+<article class="win" id="glyphcast"><header><i class="box"></i><h3>Glyphcast</h3><i class="stripe"></i></header><a class="shot" href="https://apps.microsoft.com/detail/9NTSG3W5LQ4C" tabindex="-1"><img src="img/glyphcast.webp" width="320" height="240" loading="lazy" alt="Glyphcast"></a><div class="body"><p class="price">free, Pro $14.99</p><p>Turns photos, GIFs and video into ASCII art. Also a pixel-art editor and a retro low-poly 3D modeller. Works offline.</p><p class="links"><a class="main" href="https://apps.microsoft.com/detail/9NTSG3W5LQ4C">Microsoft Store</a> <a href="https://p2xstudio.itch.io/glyphcast">itch.io</a></p></div></article>
+<article class="win" id="variant-forge"><header><i class="box"></i><h3>Variant Forge</h3><i class="stripe"></i></header><a class="shot" href="https://apps.microsoft.com/detail/9NS1XQT3KVSK" tabindex="-1"><img src="img/variant-forge.webp" width="320" height="240" loading="lazy" alt="Variant Forge"></a><div class="body"><p class="price">free, Pro $9.99</p><p>Combines layer images into thousands of unique sprites, characters or avatars. Rules, rarity, sprite sheets and atlases. Works offline.</p><p class="links"><a class="main" href="https://apps.microsoft.com/detail/9NS1XQT3KVSK">Microsoft Store</a> <a href="https://p2xstudio.itch.io/variant-forge">itch.io</a> <a href="https://p2xstudio.itch.io/variant-forge-free">Free web version</a></p></div></article>
+<article class="win" id="notesbridge"><header><i class="box"></i><h3>NotesBridge</h3><i class="stripe"></i></header><a class="shot" href="https://apps.microsoft.com/detail/9NQ5GJFNZL1K" tabindex="-1"><img src="img/notesbridge.webp" width="320" height="240" loading="lazy" alt="NotesBridge"></a><div class="body"><p class="price">free</p><p>Opens your iPhone notes and reminders from the Windows taskbar, each in its own window.</p><p class="links"><a class="main" href="https://apps.microsoft.com/detail/9NQ5GJFNZL1K">Microsoft Store</a> <a href="https://doanthaiuyen8-ops.github.io/notesbridge/">Website</a></p></div></article>
+<article class="win" id="waketone"><header><i class="box"></i><h3>WakeTone</h3><i class="stripe"></i></header><a class="shot" href="https://apps.microsoft.com/detail/9MT0K7HNZSC7" tabindex="-1"><img src="img/waketone.webp" width="320" height="240" loading="lazy" alt="WakeTone"></a><div class="body"><p class="price">free</p><p>Helps keep a Bluetooth speaker awake with a near-silent signal, so it is ready when the next sound plays.</p><p class="links"><a class="main" href="https://apps.microsoft.com/detail/9MT0K7HNZSC7">Microsoft Store</a> <a href="https://doanthaiuyen8-ops.github.io/waketone/">Website</a></p></div></article>
+<article class="win" id="unlost"><header><i class="box"></i><h3>Unlost</h3><i class="stripe"></i></header><a class="shot" href="https://apps.microsoft.com/detail/9N488JN88PVF" tabindex="-1"><img src="img/unlost.webp" width="320" height="240" loading="lazy" alt="Unlost"></a><div class="body"><p class="price">free</p><p>Recovers deleted photos and files.</p><p class="links"><a class="main" href="https://apps.microsoft.com/detail/9N488JN88PVF">Microsoft Store</a> <a href="https://doanthaiuyen8-ops.github.io/clipdeck/unlost.html">Website</a></p></div></article>
+</div></section>
+<section id="sounds"><h2><span>Sound packs</span></h2>
+<div class="grid">
+<article class="win" id="game-sfx"><header><i class="box"></i><h3>Game SFX Mega Pack</h3><i class="stripe"></i></header><a class="shot" href="https://p2xstudio.itch.io/game-sfx-vol1" tabindex="-1"><img src="img/game-sfx.webp" width="320" height="240" loading="lazy" alt="Game SFX Mega Pack"></a><div class="body"><p class="price">$12.99</p><p>512 game sounds: core effects, retro 8-bit, magic spells and sci-fi weapons. 24-bit WAV and OGG, royalty-free.</p><p class="links"><a class="main" href="https://p2xstudio.itch.io/game-sfx-vol1">itch.io</a> <a href="https://p2xstudio.itch.io/game-sfx-vol1-free-sample">Free sample</a></p></div></article>
+<article class="win" id="cinematic-sfx"><header><i class="box"></i><h3>Cinematic SFX + Ambience</h3><i class="stripe"></i></header><a class="shot" href="https://p2xstudio.itch.io/cinematic-trailer-sfx-vol1" tabindex="-1"><img src="img/cinematic-sfx.webp" width="320" height="240" loading="lazy" alt="Cinematic SFX + Ambience"></a><div class="body"><p class="price">$9.99</p><p>121 trailer sounds and 38 seamless ambience loops: impacts, braams, risers, rain, wind, sci-fi. Royalty-free.</p><p class="links"><a class="main" href="https://p2xstudio.itch.io/cinematic-trailer-sfx-vol1">itch.io</a> <a href="https://p2xstudio.itch.io/cinematic-trailer-sfx-vol1-free-sample">Free sample</a></p></div></article>
+<article class="win" id="ui-sounds"><header><i class="box"></i><h3>UI Sounds</h3><i class="stripe"></i></header><a class="shot" href="https://p2xstudio.itch.io/ui-sounds-for-apps-vol1" tabindex="-1"><img src="img/ui-sounds.webp" width="320" height="240" loading="lazy" alt="UI Sounds"></a><div class="body"><p class="price">$4.99</p><p>126 clean interface sounds: taps, toggles, notifications and chimes. 24-bit WAV and OGG, royalty-free.</p><p class="links"><a class="main" href="https://p2xstudio.itch.io/ui-sounds-for-apps-vol1">itch.io</a> <a href="https://p2xstudio.itch.io/ui-sounds-for-apps-vol1-free-sample">Free sample</a> <span class="soon">Unity Asset Store: soon</span></p></div></article>
+</div></section>
+<section id="tiles"><h2><span>Game tilesets</span></h2>
+<div class="grid">
+<article class="win" id="iso-tiles-3d"><header><i class="box"></i><h3>ISO TILES 3D</h3><i class="stripe"></i></header><a class="shot" href="https://p2xstudio.itch.io/iso-tiles-3d" tabindex="-1"><img src="img/iso-tiles-3d.webp" width="320" height="240" loading="lazy" alt="ISO TILES 3D"></a><div class="body"><p class="price">$9.99</p><p>178 low-poly 3D tiles, ramps and props on a 1 m grid, summer and winter. FBX, GLB, OBJ and Blend.</p><p class="links"><a class="main" href="https://p2xstudio.itch.io/iso-tiles-3d">itch.io</a> <a href="https://p2xstudio.itch.io/iso-tiles-3d-free-sample">Free sample</a></p></div></article>
+<article class="win" id="iso-tiles"><header><i class="box"></i><h3>ISO TILES: Grassland + Desert</h3><i class="stripe"></i></header><a class="shot" href="https://p2xstudio.itch.io/iso-tiles" tabindex="-1"><img src="img/iso-tiles.webp" width="320" height="240" loading="lazy" alt="ISO TILES: Grassland + Desert"></a><div class="body"><p class="price">$5.99</p><p>160 isometric sprites in two biomes: autotile shores, sand, oasis and roads, plus props.</p><p class="links"><a class="main" href="https://p2xstudio.itch.io/iso-tiles">itch.io</a> <a href="https://p2xstudio.itch.io/iso-tiles-free-sample">Free sample</a></p></div></article>
+<article class="win" id="iso-tiles-winter"><header><i class="box"></i><h3>ISO TILES: Winter</h3><i class="stripe"></i></header><a class="shot" href="https://p2xstudio.itch.io/iso-tiles-winter" tabindex="-1"><img src="img/iso-tiles-winter.webp" width="320" height="240" loading="lazy" alt="ISO TILES: Winter"></a><div class="body"><p class="price">$3.99</p><p>53 snow, ice and frozen-lake tiles with autotile edges, and 26 winter props.</p><p class="links"><a class="main" href="https://p2xstudio.itch.io/iso-tiles-winter">itch.io</a> <a href="https://p2xstudio.itch.io/iso-tiles-winter-free-sample">Free sample</a></p></div></article>
+<article class="win" id="iso-tiles-pixel"><header><i class="box"></i><h3>ISO TILES: Pixel</h3><i class="stripe"></i></header><a class="shot" href="https://p2xstudio.itch.io/iso-tiles-pixel" tabindex="-1"><img src="img/iso-tiles-pixel.webp" width="320" height="240" loading="lazy" alt="ISO TILES: Pixel"></a><div class="body"><p class="price">$4.99</p><p>80 isometric pixel-art sprites in 32 colours: shores, sand, trails, props and a house.</p><p class="links"><a class="main" href="https://p2xstudio.itch.io/iso-tiles-pixel">itch.io</a> <a href="https://p2xstudio.itch.io/iso-tiles-pixel-free-sample">Free sample</a></p></div></article>
+</div></section>
+<section id="video"><h2><span>Titles for DaVinci Resolve</span></h2>
+<div class="grid">
+<article class="win" id="titles-pro"><header><i class="box"></i><h3>P2X Lab Titles Pro</h3><i class="stripe"></i></header><a class="shot" href="https://p2xstudio.itch.io/p2x-lab-titles-pro" tabindex="-1"><img src="img/titles-pro.webp" width="320" height="240" loading="lazy" alt="P2X Lab Titles Pro"></a><div class="body"><p class="price">$15</p><p>36 animated title designs in two palettes: YouTube, kinetic text, news tickers, quote cards and split reveals.</p><p class="links"><a class="main" href="https://p2xstudio.itch.io/p2x-lab-titles-pro">itch.io</a> <a href="https://p2xstudio.itch.io/p2x-lab-titles-free">Free sample</a></p></div></article>
+<article class="win" id="titles"><header><i class="box"></i><h3>P2X Lab Titles</h3><i class="stripe"></i></header><a class="shot" href="https://p2xstudio.itch.io/p2x-lab-titles" tabindex="-1"><img src="img/titles.webp" width="320" height="240" loading="lazy" alt="P2X Lab Titles"></a><div class="body"><p class="price">$12</p><p>8 clean lower thirds and titles in four colour palettes. Works in Resolve Free and Studio.</p><p class="links"><a class="main" href="https://p2xstudio.itch.io/p2x-lab-titles">itch.io</a> <a href="https://p2xstudio.itch.io/p2x-lab-titles-free">Free sample</a></p></div></article>
+</div></section>
+<section id="data"><h2><span>Data tools on Apify</span></h2>
+<div class="grid">
+<article class="win" id="scanned-pdf-ocr"><header><i class="box"></i><h3>Scanned PDF OCR</h3><i class="stripe"></i></header><a class="shot" href="https://apify.com/p2xlab/scanned-pdf-ocr-chunks" tabindex="-1"><img src="img/scanned-pdf-ocr.webp" width="320" height="240" loading="lazy" alt="Scanned PDF OCR"></a><div class="body"><p class="price">$0.003 a page</p><p>Reads scanned PDFs and images into clean text chunks for RAG, in 14 languages, with a confidence score per page.</p><p class="links"><a class="main" href="https://apify.com/p2xlab/scanned-pdf-ocr-chunks">Apify</a></p></div></article>
+<article class="win" id="pdf-to-text"><header><i class="box"></i><h3>PDF to Text Chunks</h3><i class="stripe"></i></header><a class="shot" href="https://apify.com/p2xlab/pdf-to-text-chunks" tabindex="-1"><img src="img/pdf-to-text.webp" width="320" height="240" loading="lazy" alt="PDF to Text Chunks"></a><div class="body"><p class="price">$0.004 a PDF</p><p>Turns text-based PDFs into page-aware chunks for RAG and LLM pipelines. Failed files are not charged.</p><p class="links"><a class="main" href="https://apify.com/p2xlab/pdf-to-text-chunks">Apify</a></p></div></article>
+<article class="win" id="dataset-tracker"><header><i class="box"></i><h3>Dataset Change Tracker</h3><i class="stripe"></i></header><a class="shot" href="https://apify.com/p2xlab/dataset-change-tracker" tabindex="-1"><img src="img/dataset-tracker.webp" width="320" height="240" loading="lazy" alt="Dataset Change Tracker"></a><div class="body"><p class="price">from $0.0005 a change</p><p>Compares a scraper&#x27;s dataset with the previous run and returns only new, removed and changed items.</p><p class="links"><a class="main" href="https://apify.com/p2xlab/dataset-change-tracker">Apify</a></p></div></article>
+<article class="win" id="url-audit"><header><i class="box"></i><h3>URL Health Audit</h3><i class="stripe"></i></header><a class="shot" href="https://apify.com/p2xlab/url-health-audit" tabindex="-1"><img src="img/url-audit.webp" width="320" height="240" loading="lazy" alt="URL Health Audit"></a><div class="body"><p class="price">$0.003 a URL</p><p>Checks a list of URLs: status, redirects, response time, TLS expiry, security headers and on-page SEO.</p><p class="links"><a class="main" href="https://apify.com/p2xlab/url-health-audit">Apify</a></p></div></article>
+</div></section>
+<section id="games"><h2><span>Games</span></h2>
+<div class="grid">
+<article class="win" id="penguin-keys"><header><i class="box"></i><h3>Penguin Keys</h3><i class="stripe"></i></header><span class="shot"><img src="img/penguin-keys.webp" width="320" height="240" loading="lazy" alt="Penguin Keys"></span><div class="body"><p class="price">free</p><p>A sliding ice puzzle with 40 levels. Take every key, unlock the igloo and slide home.</p><p class="links"><span class="soon">Microsoft Store: soon</span></p></div></article>
+</div></section>
+<footer><p>Prices are in US dollars, before any sale. The store page shows the current one. All packs: <a href="https://p2xstudio.itch.io/">p2xstudio.itch.io</a></p></footer>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), say = (t) => { $('#say').textContent = t; };
+const items = [...document.querySelectorAll('article')], groups = [...document.querySelectorAll('section')], past = []; let at = 0;
+$('#prompt').hidden = false;
+const text = (d) => (d.id + ' ' + d.textContent).toLowerCase();
+const only = (keep) => { items.forEach((d) => { d.hidden = !keep(d); }); groups.forEach((g) => { g.hidden = !g.querySelector('article:not([hidden])'); }); };
+const show = (d) => { only((o) => o === d); };
+const HELP = `ls            everything
+ls sounds     one group: ${groups.map((g) => g.id).join(', ')}
+free          only what costs nothing or has a free sample
+glyphcast     one product; any other word searches
+clear         start again`;
+function run(line) {
+  const [cmd, ...rest] = line.trim().toLowerCase().split(/\s+/), arg = rest.join(' ');
+  if (!cmd || cmd === 'clear') { only(() => true); return say(''); }
+  if (cmd === 'help' || cmd === '?') return say(HELP);
+  const group = groups.find((g) => g.id === (cmd === 'ls' ? arg : line.trim().toLowerCase()));
+  if (cmd === 'ls' && !arg) { only(() => true); return say(`${items.length} products`); }
+  if (group) { only((d) => group.contains(d)); return say(`${group.querySelectorAll('article').length} in ${group.id}. Type ls for everything.`); }
+  if (cmd === 'free' && !arg) { const f = (d) => /free/i.test(d.querySelector('.price').textContent + d.querySelector('.links').textContent); only(f); return say(`${items.filter(f).length} products. Type ls for everything.`); }
+  const words = (['cat', 'open', 'ls', 'grep', 'cd'].includes(cmd) && arg ? arg : line.trim().toLowerCase()).split(/\s+/);
+  const exact = items.find((d) => d.id === words.join('-')), found = items.filter((d) => words.every((w) => text(d).includes(w)));
+  if (exact || found.length === 1) { show(exact || found[0]); return say('Type ls for everything.'); }
+  if (!found.length) return say(`Nothing found for "${words.join(' ')}". Type ls for everything.`);
+  only((d) => found.includes(d)); say(`${found.length} found. Type ls for everything.`);
+}
+$('#prompt').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#line').value; if (v.trim()) past.push(v); at = past.length; run(v); $('#line').value = ''; });
+$('#line').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { at = Math.min(past.length, Math.max(0, at + (e.key === 'ArrowUp' ? -1 : 1))); $('#line').value = past[at] || ''; e.preventDefault(); }
+  if (e.key === 'Tab' && $('#line').value) { const v = $('#line').value.toLowerCase(), i = v.lastIndexOf(' ') + 1, hit = [...items, ...groups].find((d) => d.id.startsWith(v.slice(i))); if (hit) { $('#line').value = v.slice(0, i) + hit.id; e.preventDefault(); } }
+});
+addEventListener('hashchange', () => only(() => true));
+</script>
+</body>
+</html>
