@@ -40,6 +40,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 let save = { level: 0, side: 'w', map: 'field', sound: 'on', moves: null, won: 0 }, ready = false, now = 0, before = 0, speed = 1;
 let screen = 'menu', pos = null, keys = [], log = [], men = [], end = null, flip = false, busy = false, sel = null, goals = [], hover = -1, cursor = -1, promo = null, hint = null, last = null, danger = null;
 let me = 'w', live_ = false, net = null, copied = -1e9, sure = -1e9, fade = 0, notice = null;   // me: the side at this screen; live_: a game is on
+let duel = null, combo = null;                             // the finishing blow: [attacker, king], and the count of hits
 let storm = false, wet = 0, bolt = -1e9, nextBolt = 0, boomed = true, news = null, input = 'mouse', shown = false;
 let base = START, ox = 0, oy = 0, by = 0, peek = null, rx = 0, ry = 0, buttons = [], over = null, tweens = [], freeze = 0, shake = 0, epoch = 0, banner = null, dark = false, thinking = false, dimmed = false, lists = [], pick = 0, helped = false, results = false;
 const keep = () => { try { localStorage.setItem(STORE, JSON.stringify(save)); } catch { /* storage blocked: play on */ } };
@@ -67,7 +68,7 @@ function visit(name) { save.map = p.go(name); layout(); for (const [i, k] of ['s
 
 // ---------- a game ----------
 function deal(position) { men = []; position.board.forEach((q, i) => { if (q) men.push(man(q, i)); }); }
-function stop() { epoch++; const t = tweens; tweens = []; for (const q of t) q.end(); fx.clear(); busy = false; sel = null; goals = []; peek = null; promo = null; hint = null; banner = null; dark = false; thinking = false; danger = null; results = false; freeze = 0; storm = false; news = null; over = null; }
+function stop() { epoch++; const t = tweens; tweens = []; for (const q of t) q.end(); fx.clear(); busy = false; sel = null; goals = []; peek = null; promo = null; hint = null; banner = null; dark = false; thinking = false; danger = null; results = false; freeze = 0; storm = false; news = null; over = null; duel = null; combo = null; }
 function begin(list = null, fen = START) {
   stop(); base = fen; pos = fromFen(fen); keys = [key(pos)]; log = []; last = null; end = null; me = net ? net.side : save.side; flip = me === 'b'; helped = false; live_ = true; notice = null; if (!net && !list && base === START) { save.game = { side: me }; save.moves = []; keep(); }
   for (const [from, to, pr] of list || []) { const m = moves(pos, from).find((x) => x.to === to && (x.promo || null) === (pr || null)); if (!m) break; log.push({ m, was: pos, san: san(pos, m) }); pos = play(pos, m); keys.push(key(pos)); last = m; }
@@ -168,11 +169,33 @@ function go(m, far = false) {
     if (gone) quiet(gone); busy = false; turn();
   })());
 }
+// The last blow of a game: the man that gave mate storms round the king, hit after hit, then comes down from the sky.
+async function execute(a, k) {
+  const home_ = { u: a.u, v: a.v }, K = spot(k), c = TEAM[a.piece[0]], gold = ['white', 'o1', 'o2'], hits = 7, mid = K.y - 14; duel = [a, k]; a.air = true; a.pose = 'hit'; sound.duck(5);
+  const pic = () => `${a.piece}_${a.pose}_${a.dir}`, body = () => { const s = spot(a); return [s.x + a.dx, s.y + 3 - a.z]; };
+  const trail = () => { const [x, y] = body(), n = pic(), shade = c[1]; fx.show(190, (g, t) => { g.ctx.globalAlpha = .55 * (1 - t); g.man(n, x, y, shade); g.ctx.globalAlpha = 1; }, true); };
+  const dash = async (x, y, ms) => { const s = spot(a), x0 = a.dx, z0 = a.z, x1 = x - s.x, z1 = s.y - y; let n = 0; await tween(ms, (t) => { const e = 1 - (1 - t) ** 2; a.dx = x0 + (x1 - x0) * e; a.z = z0 + (z1 - z0) * e; if (t * 5 > n) { n++; trail(); } }); a.dx = x1; a.z = z1; };
+  sound.play('select', .7); fx.show(420, (g, t) => { const [x, y] = body(); for (let i = 0; i < 10; i++) { const q = i * .628 + t * 2, d = 34 * (1 - t); g.rect(x + Math.cos(q) * d - 1, y - 16 + Math.sin(q) * d - 1, 3, 3, i % 2 ? 'white' : c[1]); } }); await wait(380);
+  for (let i = 0; i < hits; i++) {                            // from side to side, a little faster each time
+    const side = i % 2 ? 1 : -1, up = [4, 16, 0, 22, 8, 26, 2][i]; a.dir = side < 0 ? 'se' : 'sw'; a.pose = i % 2 ? 'a' : 'hit'; await dash(K.x + side * 25, K.y - up, i ? 105 - i * 6 : 210); a.pose = 'hit';
+    const w = side < 0 ? 0 : Math.PI, tilt = (i % 3 - 1) * .7; sound.play('slash', .9 + i * .09); struck(k, 45 + i * 6); jolt(2 + i * .5); fx.show(240, slash(K.x - side * 2, mid - 2, 24 + i * 2, w + tilt - 2, w + tilt + 2, i % 2 ? gold : ['white', c[1], c[2]])); fx.burst('star', K.x, mid, 7, ['white', 'o2', c[1]], { speed: 95, flat: .8, life: 380 }); fx.burst('spark', K.x, mid, 4, ['white', 'o1'], { speed: 60, flat: .8, life: 320 });
+    combo = { n: i + 1, t: now }; k.dx = -side * 3; k.z = 3 + i; k.dir = side < 0 ? 'sw' : 'se'; await dash(K.x - side * 23, K.y - up + 4, 75);
+  }
+  k.dx = 0; k.z = 0; a.dir = 'se'; a.pose = 'joy'; sound.play('hop', .6); await dash(K.x, Math.max(40, K.y - 96), 260); sound.play('nova', 1.15);   // up, and a breath before the end
+  fx.show(520, (g, t) => { const [x, y] = body(); for (let i = 0; i < 12; i++) { const q = i * .5236 + t * 1.6, d = 46 * (1 - t) + 6; for (let j = 0; j < 4; j++) g.rect(x + Math.cos(q) * (d + j * 4), y - 14 + Math.sin(q) * (d + j * 4), 2, 2, j < 2 ? 'white' : 'o2'); } }); await wait(430);
+  a.pose = 'hit'; await dash(K.x, K.y - 6, 95); combo = { n: hits + 1, t: now, last: true }; sound.play('slam', .8); sound.play('thunder', 1.25, .7); struck(k, 190); jolt(10);
+  fx.show(520, pillar(K.x, K.y, gold, 17)); fx.show(620, rings(K.x, K.y, 92, ['white', 'o2']), true); fx.show(520, rings(K.x, K.y, 60, ['o1', c[1]]), true);
+  if (!still.matches) fx.show(300, (g, t) => { for (let i = 0; i < 16; i++) { const q = i * .3927 + .2, d0 = 20 + 150 * t, d1 = d0 + 70 * (1 - t); for (let d = d0; d < d1; d += 2) g.rect(K.x + Math.cos(q) * d, mid + Math.sin(q) * d * .7, 2, 2, i % 2 ? 'white' : 'o1'); } });
+  fx.burst('chip', K.x, K.y - 6, 22, ['g2', 'c2', 'o2', 'white'], { speed: 120, flat: .5, up: 110, g: 420, life: 1000, floor: K.y + 10 }); fx.burst('star', K.x, mid, 22, ['o1', 'o2', 'white', c[1]], { speed: 150, flat: .8, life: 700 });
+  const s0 = spot(a), x0 = K.x - s0.x, z0 = s0.y - K.y + 6, sx = a.u + a.v > k.u + k.v ? 1 : -1; k.air = true;   // the king goes up spinning while the winner jumps home
+  await tween(900, (t) => { k.z = Math.sin(t * Math.PI) * 74; k.spin = (Math.floor(t * 20) % 8) * 45; const e = Math.min(1, t * 1.7); a.dx = x0 * (1 - e); a.z = z0 * (1 - e) + Math.sin(e * Math.PI) * 30; a.pose = e < 1 ? 'hit' : 'joy'; if (Math.random() < .6) { const q = spot(k); fx.add({ kind: 'star', x: q.x + (Math.random() - .5) * 16, y: q.y - k.z - 8, life: 380, c: sx > 0 ? 'o2' : 'o1' }); } });
+  a.u = home_.u; a.v = home_.v; a.dx = 0; a.z = 0; a.air = false; k.air = false; k.z = 0; k.spin = undefined; k.dir = 'se'; duel = null;
+}
 async function finish() {
   const lost = end.winner ? OTHER[end.winner] : null, happy = end.winner === me; sound.duck(3);
   if (!lost) { shout('HÒA CỜ', 'b1', 'b4', 1600); sound.play('draw'); men.forEach((m) => { m.dir = 'se'; }); await wait(1500); results = true; busy = false; return; }
-  const k = who(kingSquare(pos, lost)), s = spot(k); danger = null; sound.play('check'); jolt(6); dark = true; k.dir = 'se'; shout(end.reason === 'resign' ? 'ĐẦU HÀNG!' : 'CHIẾU HẾT!', 'o2', 'r3', 1700); await wait(700);
-  await tween(500, (t) => { k.dx = Math.round(Math.sin(t * 50) * 1.5); }); k.dx = 0; for (const f of [20, 50, 80]) { k.fall = f; await wait(f === 80 ? 10 : 90); } k.down = true; sound.play('slam'); jolt(6); fx.dust(s.x, s.y, 12); fx.show(420, rings(s.x, s.y, 44, ['white', 'g2']), true); fx.burst('star', s.x, s.y - 10, 14, ['o1', 'o2', 'white'], { speed: 70, up: 40, g: 160, life: 900 }); await wait(650);
+  const k = who(kingSquare(pos, lost)), s = spot(k); danger = null; sound.play('check'); jolt(6); dark = true; k.dir = 'se'; shout(end.reason === 'resign' ? 'ĐẦU HÀNG!' : 'CHIẾU HẾT!', 'o2', 'r3', end.reason === 'checkmate' ? 900 : 1700); await wait(700);
+  await tween(500, (t) => { k.dx = Math.round(Math.sin(t * 50) * 1.5); }); k.dx = 0; if (end.reason === 'checkmate') await execute(who(last.to), k); for (const f of [20, 50, 80]) { k.fall = f; await wait(f === 80 ? 10 : 90); } k.down = true; sound.play('slam'); jolt(6); fx.dust(s.x, s.y, 12); fx.show(420, rings(s.x, s.y, 44, ['white', 'g2']), true); fx.burst('star', s.x, s.y - 10, 14, ['o1', 'o2', 'white'], { speed: 70, up: 40, g: 160, life: 900 }); await wait(650);
   dark = false; if (happy) { if (!net) { save.won++; keep(); } storm = false; } sound.play(happy ? 'win' : 'lose'); for (const m of men) if (m.piece[0] === end.winner) { m.dir = 'se'; m.party = true; } if (happy) fx.confetti(p.w); results = true; busy = false;
 }
 
@@ -198,11 +221,11 @@ function button(id, label, x, y, w, act, { on = false, off = false, h = 16, big 
   x = Math.round(x); y = Math.round(y); const hot = over === id && !off; buttons.push({ id, x, y, w, h, act, off }); const [a, b, c] = off ? ['c3', 'c2', 'c4'] : on ? ['o3', 'o2', 'o4'] : hot ? ['b2', 'b1', 'b4'] : big ? ['e2', 'e1', 'e3'] : ['g1', 'white', 'g2'];
   p.rect(x + 1, y, w - 2, h, 'ink'); p.rect(x, y + 1, w, h - 2, 'ink'); p.rect(x + 1, y + 1, w - 2, h - 2, a); p.rect(x + 1, y + 1, w - 2, 1, b); p.rect(x + 1, y + h - 3, w - 2, 2, c); p.text(label, x + w / 2, y + Math.floor((h - 10) / 2), off ? 'g3' : 'ink', { align: .5 });
 }
-// A gloved hand shows which man is meant: it points at the one under the mouse, and holds a lance over the chosen one.
-const LANCE = ['....oo....', ...Array(21).fill('...oabo...'), '..oygyyo..', '..oRrrso..', '.oRRrsso..', '.oRrrrsso.', '..oRrrso..', '..oWwgGo..', '.oWWwgGGo.', 'oWWWwgGGGo', 'oWWWwgGGGo', '.oWWwgGGo.', '.oWWwgGGo.', '..oWwgGo..', '..oWwgGo..', '...oWGo...', '...oWGo...', '....oo....'];
+// A gloved hand shows which man is meant: it points at the one under the mouse, and a lance hangs over the chosen one.
+const LANCE = ['....oo....', ...Array(14).fill('...oabo...'), '..oygyyo..', '..oRrrso..', '.oRRrsso..', '.oRrrrsso.', '..oRrrso..', '..oWwgGo..', '.oWWwgGGo.', 'oWWWwgGGGo', 'oWWWwgGGGo', '.oWWwgGGo.', '.oWWwgGGo.', '..oWwgGo..', '..oWwgGo..', '...oWGo...', '...oWGo...', '....oo....'];
 const stamp = (art, x, y, C) => art.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] !== '.') p.rect(x + i, y + j, 1, 1, C[row[i]]); });
 const above = (m) => { const s = spot(m), tall = -p.men[`${m.piece}_idle_${m.dir}`][5]; return [Math.round(s.x), Math.round(s.y + 3 - m.z - tall - (still.matches ? 0 : Math.abs(Math.sin(now / 230)) * 4))]; };
-function lance(m) { if (!m || m.air) return; const [x, y] = above(m), t = TEAM[m.piece[0]]; stamp(LANCE, x - 5, y - 41, { o: 'ink', a: 'd1', b: 'd3', y: 'o2', g: 'g1', R: t[1], r: t[1], s: t[2], W: 'white', w: 'white', G: 'g3' }); p.hand(`${me}_grip`, x, y - 27); }
+function lance(m) { if (!m || m.air) return; const [x, y] = above(m), t = TEAM[m.piece[0]]; stamp(LANCE, x - 5, y - 34, { o: 'ink', a: 'd1', b: 'd3', y: 'o2', g: 'g1', R: t[1], r: t[1], s: t[2], W: 'white', w: 'white', G: 'g3' }); }
 function finger(x, y) { p.hand(`${me}_point`, x + 1, y); }
 // the square the mouse, the keys or the controller point at, when a man stands there
 const pointed = () => { const q = cursor >= 0 ? cursor : hover; return screen === 'play' && !busy && !results && !promo && q >= 0 && who(q) ? q : -1; };
@@ -210,7 +233,7 @@ function drawMan(m) {
   const s = spot(m), target = !busy && m.sq >= 0 && (peek || { goals }).goals.some((g) => g.capturedOn === m.sq), chosen = !busy && m.sq >= 0 && (m.sq === (peek ? peek.sq : sel) || m.sq === hint?.from), meant = !busy && m.sq >= 0 && m.sq === pointed(); let x = s.x + m.dx, z = m.z, pose = m.pose, dir = m.dir; const name = m.piece; if (m.party) { const t = (now + m.beat) % 520; z = Math.max(0, Math.sin((t / 520) * Math.PI) * 9); pose = 'joy'; }
   if (sel === m.sq && !busy) z = Math.abs(Math.sin((now - (m.hop || 0)) / 190)) * 4; else if (!busy && screen === 'play' && !m.party && pose === 'idle' && !m.fall && !still.matches && (now + m.beat) % 5200 < 130) z = 1;
   if (!m.air) p.disc(x, s.y + 1, z > 24 ? 5 : z > 9 ? 7 : name[1] === 'N' ? 10 : 9, m.dark || (dimmed || wet >= .5 ? 'g5' : SHADOW[save.map])); const y = s.y + 3 - z, pic = m.spin !== undefined ? `${name}_${m.spin ? `spin_${m.spin}` : 'joy_se'}` : typeof m.fall === 'number' ? `${name}_fall_${m.fall}` : `${name}_${pose}_${dir}`;
-  if (m.melt !== undefined) { const c = p.ctx, h = Math.round(44 * m.melt); c.save(); c.beginPath(); c.rect(Math.round(x) - 30, Math.round(y) - 42 + h, 60, 60); c.clip(); p.man(pic, x, y, m.flash); c.restore(); } else { if (target) { const c = Math.floor(now / 220) % 2 ? 'r2' : 'r3'; for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) p.man(pic, x + i, y + j, c); } if (chosen || meant) for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) if (!target) p.man(pic, x + i, y + j, chosen ? 'o2' : 'white'); if (!target && !chosen && !meant && fade > 0 && !m.air && m.sq !== danger) p.ctx.globalAlpha = 1 - .34 * Math.round(fade * 4) / 4; p.man(pic, x, y, m.flash); p.ctx.globalAlpha = 1; }
+  if (m.melt !== undefined) { const c = p.ctx, h = Math.round(44 * m.melt); c.save(); c.beginPath(); c.rect(Math.round(x) - 30, Math.round(y) - 42 + h, 60, 60); c.clip(); p.man(pic, x, y, m.flash); c.restore(); } else { if (target) { const c = Math.floor(now / 220) % 2 ? 'r2' : 'r3'; for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) p.man(pic, x + i, y + j, c); } if (chosen || meant) for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) if (!target) p.man(pic, x + i, y + j, chosen ? 'o2' : 'white'); if (duel && !duel.includes(m)) p.ctx.globalAlpha = .5; else if (!target && !chosen && !meant && fade > 0 && !m.air && m.sq !== danger) p.ctx.globalAlpha = 1 - .34 * Math.round(fade * 4) / 4; p.man(pic, x, y, m.flash); p.ctx.globalAlpha = 1; }
   if (m.sq === danger && danger !== null && !m.air) { const k = Math.floor(now / 240) % 2; p.rect(x - 2, y - 45 - k, 5, 9, 'ink'); p.rect(x - 1, y - 44 - k, 3, 4, 'r2'); p.rect(x - 1, y - 39 - k, 3, 2, 'r2'); }
 }
 function drawRoom() {
@@ -324,6 +347,9 @@ function share() { if (navigator.share && matchMedia('(pointer: coarse)').matche
 function draw() {
   buttons = []; const j = freeze > 0 || shake < .4 ? 0 : 1, sx = j * Math.round(Math.sin(now * .09) * shake), sy = j * Math.round(Math.cos(now * .13) * shake * .6), a = ox, b = oy, c = rx, d = ry; p.rect(0, 0, p.w, p.h, 'night'); ox += sx; oy += sy; rx += sx; ry += sy;
   drawRoom(); drawMarks(); fx.draw(p, true); men.sort((m, n) => m.u + m.v - n.u - n.v || m.z - n.z); for (const m of men) if (!m.air) { m.dark = dark ? 'night' : null; drawMan(m); } if (peek) arrows(peek.sq, peek.goals, ['p1', 'p2', 'p4'], true); else if (sel !== null) { arrows(sel, goals, ['e1', 'e2', 'e4'], true); const m = who(sel); if (m) { drawMan(m); if (!goals.some((g) => g.to === (cursor >= 0 ? cursor : hover))) lance(m); } } if (hint && !busy) { arrows(hint.from, [hint], ['k1', 'k2', 'r4'], true); lance(who(hint.from)); } if (peek) lance(who(peek.sq)); { const q = pointed(), g = cursor >= 0 ? cursor : hover, bob = still.matches ? 0 : Math.abs(Math.sin(now / 230)) * 4; if (q >= 0 && q !== sel && q !== peek?.sq && q !== hint?.from) { const m = who(q); if (!goals.some((o) => o.to === q)) drawMan(m); finger(...above(m)); } else if (q < 0 && !busy && screen === 'play' && !promo && goals.some((o) => o.to === g)) { const t = at(g); finger(t.x, t.y - 1 - bob); } } for (const m of men) if (m.air) drawMan(m); fx.draw(p, false); if (wet && p.map.back?.tile) rain(true); ox = a; oy = b; rx = c; ry = d;
+  if (combo && screen === 'play') {                         // the count jumps up at every hit
+    const t = now - combo.t, big = combo.last, K = spot(who(kingSquare(pos, OTHER[end.winner]))), x = K.x > p.w * .62 ? K.x - 74 : K.x + 74, y = Math.max(46, K.y - 62 - Math.max(0, 9 - t / 11)); if (t > (big ? 1100 : 700)) combo = null; else if (big) p.text('KẾT LIỄU!', p.w / 2, Math.round(oy + 8 * DY - 10 - Math.max(0, 14 - t / 9)), 'white', { big: true, align: .5, outline: 'r4', low: 'o2' }); else p.text(`${combo.n} ĐÒN!`, x, y, combo.n > 4 ? 'o2' : 'white', { big: true, align: .5, outline: 'ink', low: combo.n > 4 ? 'r2' : 'o2' });
+  }
   if (screen === 'menu') drawMenu(); else drawPlay();
   if (banner) { const t = now - banner.t, y = Math.round(by + 66), k = Math.min(1, t / 130), out = Math.max(0, (t - banner.ms + 160) / 160), h = Math.round(17 * k * (1 - out)); if (t > banner.ms) banner = null; else if (h > 0) { p.rect(0, y - h, p.w, 2 * h, 'ink'); p.rect(0, y - h + 2, p.w, 1, banner.low); p.rect(0, y + h - 3, p.w, 1, banner.low); if (h > 13) p.text(banner.text, p.w / 2 + Math.round((1 - Math.min(1, t / 200)) * 60 - out * 80), y - 6, banner.c, { big: true, align: .5, outline: 'ink', low: banner.low }); } }
 }
