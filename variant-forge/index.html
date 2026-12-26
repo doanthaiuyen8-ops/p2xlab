@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant Forge: combine layer images into thousands of unique sprites</title>
+<meta name="description" content="Combine PNG layers into thousands of unique characters, sprites or avatars. Rules, rarity, seeds, sprite sheets and JSON atlas. Works offline on Windows or in the browser.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://lab.p2x.lol/variant-forge/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="P2X Lab">
+<meta property="og:title" content="Variant Forge: combine layer images into thousands of unique sprites">
+<meta property="og:description" content="Combine PNG layers into thousands of unique characters, sprites or avatars. Rules, rarity, seeds, sprite sheets and JSON atlas. Works offline on Windows or in the browser.">
+<meta property="og:url" content="https://lab.p2x.lol/variant-forge/">
+<meta property="og:image" content="https://lab.p2x.lol/img/variant-forge.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM2 4h1v1H2zM1 5h1v1H1zM4 6h3v1H4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Variant Forge", "description": "Combine PNG layers into thousands of unique characters, sprites or avatars. Rules, rarity, seeds, sprite sheets and JSON atlas. Works offline on Windows or in the browser.", "url": "https://lab.p2x.lol/variant-forge/", "image": "https://lab.p2x.lol/img/variant-forge.webp", "sameAs": ["https://apps.microsoft.com/detail/9NS1XQT3KVSK", "https://p2xstudio.itch.io/variant-forge-free"], "author": {"@type": "Organization", "name": "P2X Lab", "url": "https://lab.p2x.lol/"}, "operatingSystem": "Windows", "applicationCategory": "MultimediaApplication", "offers": [{"@type": "Offer", "price": "0.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://apps.microsoft.com/detail/9NS1XQT3KVSK"}, {"@type": "Offer", "price": "9.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://apps.microsoft.com/detail/9NS1XQT3KVSK"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many characters can I make?", "acceptedAnswer": {"@type": "Answer", "text": "As many as your parts allow. The app tells you how many different combinations are possible before you generate."}}, {"@type": "Question", "name": "Which folder layout does it read?", "acceptedAnswer": {"@type": "Answer", "text": "One folder per layer, for example layers/01_Background/Blue#50.png. It is the same layout as the HashLips scripts use."}}, {"@type": "Question", "name": "Can I export a sprite sheet for a game engine?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: a PNG sheet with an atlas.json that lists where each sprite is."}}, {"@type": "Question", "name": "Does it draw the art for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. You bring the layers. There is a sample project with public-domain characters to try."}}, {"@type": "Question", "name": "Is there any AI in it?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only combines the pictures you give it."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "P2X Lab", "item": "https://lab.p2x.lol/"}, {"@type": "ListItem", "position": 2, "name": "Variant Forge", "item": "https://lab.p2x.lol/variant-forge/"}]}]}</script>
+<style>
+/* 1-bit ink on paper, notched pixel windows and dotted rules: the look of Glyphcast. System fonts only. */
+:root { --paper: #fff; --ink: #000; --muted: #595959; --dot: #e4e4e4; }
+@media (prefers-color-scheme: dark) { :root { --paper: #121212; --ink: #e9e9e6; --muted: #a3a39f; --dot: #262626; } }
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 15px/1.55 ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; color: var(--ink); overflow-wrap: break-word;
+  background: conic-gradient(var(--dot) 25%, transparent 0 50%, var(--dot) 0 75%, transparent 0) 0 0 / 4px 4px var(--paper); }
+main { width: min(100% - 32px, 1016px); margin: 0 auto; padding: 40px 0 56px; }
+h1, h2, h3, p { margin: 0; font-size: 1em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.win { background: var(--paper); box-shadow: 0 -1px 0 0 var(--ink), 0 1px 0 0 var(--ink), -1px 0 0 0 var(--ink), 1px 0 0 0 var(--ink), 3px 3px 0 -1px var(--ink); }
+.win > header { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 6px; border-bottom: 1px solid var(--ink); }
+.box { flex: none; width: 11px; height: 11px; border: 1px solid var(--ink); }
+.stripe { flex: 1; min-width: 12px; height: 11px; background: repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 2px); }
+header h3, header .label { flex: none; max-width: 86%; padding: 0 6px; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hero .in { padding: 32px 28px 28px; }
+.logo { display: block; width: 296px; max-width: 100%; height: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.intro { margin-top: 24px; font-size: 17px; max-width: 56ch; }
+nav { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; text-transform: uppercase; letter-spacing: .08em; }
+form { margin-top: 24px; display: flex; gap: 10px; border: 1px solid var(--ink); padding: 9px 12px; }
+form:focus-within { outline: 1px solid var(--ink); }
+input { flex: 1; min-width: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; padding: 0; outline: none; }
+input::placeholder { color: var(--muted); opacity: 1; }
+#say { white-space: pre-wrap; overflow-x: auto; }
+#say:not(:empty) { margin-top: 14px; }
+section { margin-top: 48px; scroll-margin-top: 16px; }
+h2 { border-bottom: 1px dotted var(--ink); margin-bottom: 24px; }
+h2 span { display: inline-block; padding: 3px 12px; background: var(--ink); color: var(--paper); text-transform: uppercase; letter-spacing: .08em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, 320px); gap: 28px; }
+article { display: flex; flex-direction: column; width: 320px; max-width: 100%; scroll-margin: 60px; }
+.shot, .shot:hover { display: block; aspect-ratio: 4 / 3; border-bottom: 1px solid var(--ink); background: #000; }
+.shot img { display: block; width: 100%; height: 100%; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; }
+.price { font-weight: 700; }
+.links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.main { padding: 5px 12px; background: var(--ink); color: var(--paper); text-decoration: none; }
+.main:hover { background: var(--paper); color: var(--ink); outline: 1px solid var(--ink); }
+.soon { color: var(--muted); }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px dotted var(--ink); }
+footer p { display: inline; background: var(--paper); }
+@media (max-width: 719px) { main { padding-top: 20px; } .hero .in { padding: 24px 18px 20px; } .grid { justify-content: center; } }
+@media (max-width: 351px) { .grid { grid-template-columns: 100%; } }
+
+.path { margin: 0 0 20px; } .path span, .path a { background: var(--paper); }
+.path a:hover { background: var(--ink); }
+.hero h1 { font-size: 26px; line-height: 1.25; max-width: 40ch; text-wrap: balance; }
+.hero .split { display: flex; flex-wrap: wrap; gap: 24px 40px; } .split > div { flex: 1 1 340px; } .split > img { flex: none; width: 320px; max-width: 100%; height: auto; align-self: flex-start; border: 1px solid var(--ink); }
+.hero .intro { margin-top: 14px; } .hero .price { margin-top: 18px; font-size: 17px; } .hero .links { margin-top: 0; padding-top: 14px; }
+.media { display: grid; gap: 24px; margin-top: 28px; }
+@media (min-width: 860px) { .media { grid-template-columns: 1fr 1fr; } .media > :first-child, .media > .sound:nth-last-child(1):nth-child(odd) { grid-column: 1 / -1; } .media:has(> .sound:first-child:not(:only-child)) > :first-child { grid-column: auto; } }
+figure { margin: 0; } figure img, figure video { display: block; width: 100%; height: auto; background: #000; }
+figcaption { padding: 8px 14px; border-top: 1px solid var(--ink); }
+.sound { padding: 12px 14px 14px; } .sound p { margin-bottom: 8px; } audio { display: block; width: 100%; }
+.text { padding: 20px 24px 22px; } .text ul { margin: 0; padding-left: 2ch; list-style: "- "; } .text li { padding-left: 0; margin: 0 0 6px; max-width: 74ch; }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; } dt, dd { margin: 0; padding: 7px 0; border-top: 1px dotted var(--ink); } dt { font-weight: 700; padding-right: 28px; }
+dt:first-of-type, dd:first-of-type { border-top: 0; }
+.qa h3 { margin-top: 22px; } .qa h3:first-child { margin-top: 0; } .qa p { margin-top: 4px; max-width: 74ch; }
+.more { margin-top: 28px; } .more .text { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .more p { flex: 1 1 40ch; }
+@media (max-width: 719px) { .hero h1 { font-size: 21px; } .text { padding: 16px 16px 18px; } dl { grid-template-columns: 1fr; } dd { border-top: 0; padding-top: 0; } }
+</style>
+</head>
+<body>
+<main>
+<p class="path"><a href="../">P2X Lab</a><span> / <a href="../#apps">Windows apps</a></span></p>
+<div class="win hero"><header><i class="box"></i><span class="label">Variant Forge</span><i class="stripe"></i></header><div class="in split"><div>
+<h1>Combine layer images into thousands of unique variants</h1>
+<p class="intro">Draw the parts once: bodies, eyes, hats, backgrounds. Variant Forge combines them into unique characters, items or avatars, with rules and rarity you control.</p>
+<p class="price">free, Pro $9.99</p>
+<p class="links"><a class="main" href="https://apps.microsoft.com/detail/9NS1XQT3KVSK">Get it from the Microsoft Store</a> <a href="https://p2xstudio.itch.io/variant-forge-free">Free web version</a></p>
+</div></div></div>
+<div class="media"><figure class="win"><img src="../img/pages/variant-forge-0.webp" width="1600" height="900" alt="Generating variants"><figcaption>Generating variants</figcaption></figure><figure class="win"><img src="../img/pages/variant-forge-1.webp" width="1600" height="900" loading=lazy alt="Rules between layers"><figcaption>Rules between layers</figcaption></figure><figure class="win"><img src="../img/pages/variant-forge-2.webp" width="1600" height="900" loading=lazy alt="Export options"><figcaption>Export options</figcaption></figure></div>
+
+<section><h2><span>What is inside</span></h2>
+<div class="win"><header><i class="box"></i><span class="label">variant-forge</span><i class="stripe"></i></header><div class="text"><ul><li>Reads a folder of layers. A number after # in a file name sets how common the part is</li><li>Rules: A excludes B, A needs B, A brings B</li><li>The same seed always gives the same set, without duplicates</li><li>Lock the variants you like and generate the rest again</li><li>Export single PNGs, sprite sheets with a JSON atlas, a traits table and a rarity report</li></ul></div></div></section>
+<section><h2><span>Facts</span></h2>
+<div class="win"><header><i class="box"></i><span class="label">facts</span><i class="stripe"></i></header><div class="text"><dl><dt>Price</dt><dd>free. Pro is $9.99, one purchase</dd><dt>Works on</dt><dd>Windows from the Microsoft Store, or the free web version</dd><dt>Free limits</dt><dd>30 variants per export, no metadata files</dd><dt>Speed</dt><dd>10,000 variants generated in about 0.1 seconds in our test</dd><dt>Privacy</dt><dd>works offline, your layers never leave your PC</dd></dl></div></div></section>
+<section class="qa"><h2><span>Questions</span></h2>
+<div class="win"><header><i class="box"></i><span class="label">questions</span><i class="stripe"></i></header><div class="text"><h3>How many characters can I make?</h3><p>As many as your parts allow. The app tells you how many different combinations are possible before you generate.</p><h3>Which folder layout does it read?</h3><p>One folder per layer, for example layers/01_Background/Blue#50.png. It is the same layout as the HashLips scripts use.</p><h3>Can I export a sprite sheet for a game engine?</h3><p>Yes: a PNG sheet with an atlas.json that lists where each sprite is.</p><h3>Does it draw the art for me?</h3><p>No. You bring the layers. There is a sample project with public-domain characters to try.</p><h3>Is there any AI in it?</h3><p>No. It only combines the pictures you give it.</p></div></div></section>
+<div class="win more"><header><i class="box"></i><span class="label">see also</span><i class="stripe"></i></header><div class="text"><p><a href="../clipdeck/">ClipDeck</a>, <a href="../glyphcast/">Glyphcast</a>, <a href="../notesbridge/">NotesBridge</a>, <a href="../waketone/">WakeTone</a>, <a href="../unlost/">Unlost</a></p></div></div>
+<footer><p>Another question? Write to <a href="mailto:p2xlab@gmail.com">p2xlab@gmail.com</a>. Prices are in US dollars, before any sale. Updated 27 December 2026.</p></footer>
+</main>
+</body>
+</html>

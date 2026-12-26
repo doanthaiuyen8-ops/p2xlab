@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isometric tileset: 160 low-poly grassland and desert sprites (PNG)</title>
+<meta name="description" content="160 isometric sprites in two biomes, grassland and desert, with 72 autotile transitions, cliffs, ramps, props and houses. 128 px and 256 px PNG. 18 sprites free (CC0).">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://lab.p2x.lol/iso-tiles/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="P2X Lab">
+<meta property="og:title" content="Isometric tileset: 160 low-poly grassland and desert sprites (PNG)">
+<meta property="og:description" content="160 isometric sprites in two biomes, grassland and desert, with 72 autotile transitions, cliffs, ramps, props and houses. 128 px and 256 px PNG. 18 sprites free (CC0).">
+<meta property="og:url" content="https://lab.p2x.lol/iso-tiles/">
+<meta property="og:image" content="https://lab.p2x.lol/img/iso-tiles.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM2 4h1v1H2zM1 5h1v1H1zM4 6h3v1H4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "ISO TILES: Grassland + Desert", "description": "160 isometric sprites in two biomes, grassland and desert, with 72 autotile transitions, cliffs, ramps, props and houses. 128 px and 256 px PNG. 18 sprites free (CC0).", "url": "https://lab.p2x.lol/iso-tiles/", "image": "https://lab.p2x.lol/img/iso-tiles.webp", "sameAs": ["https://p2xstudio.itch.io/iso-tiles", "https://p2xstudio.itch.io/iso-tiles-free-sample"], "brand": {"@type": "Brand", "name": "P2X Lab"}, "offers": [{"@type": "Offer", "price": "5.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://p2xstudio.itch.io/iso-tiles"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What tile size should I set in my engine?", "acceptedAnswer": {"@type": "Answer", "text": "The ground diamond is 128 x 64 pixels in the small size and 256 x 128 in the large one, a standard 2:1 isometric grid."}}, {"@type": "Question", "name": "How do the autotile transitions work?", "acceptedAnswer": {"@type": "Answer", "text": "Each pair of grounds has 4 edges, 4 outer corners and 4 inner corners. The readme has a simple rule that picks the right tile from its neighbours."}}, {"@type": "Question", "name": "Does it include Unity or Godot tilemaps?", "acceptedAnswer": {"@type": "Answer", "text": "No. You get PNG files and JSON atlases, which any 2D engine can load."}}, {"@type": "Question", "name": "Are there characters or animations?", "acceptedAnswer": {"@type": "Answer", "text": "No. The pack is terrain, props and buildings."}}, {"@type": "Question", "name": "Do these fit with the winter pack?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. ISO TILES: Winter has the same projection, tile size and pivots."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "P2X Lab", "item": "https://lab.p2x.lol/"}, {"@type": "ListItem", "position": 2, "name": "ISO TILES: Grassland + Desert", "item": "https://lab.p2x.lol/iso-tiles/"}]}]}</script>
+<style>
+/* 1-bit ink on paper, notched pixel windows and dotted rules: the look of Glyphcast. System fonts only. */
+:root { --paper: #fff; --ink: #000; --muted: #595959; --dot: #e4e4e4; }
+@media (prefers-color-scheme: dark) { :root { --paper: #121212; --ink: #e9e9e6; --muted: #a3a39f; --dot: #262626; } }
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 15px/1.55 ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; color: var(--ink); overflow-wrap: break-word;
+  background: conic-gradient(var(--dot) 25%, transparent 0 50%, var(--dot) 0 75%, transparent 0) 0 0 / 4px 4px var(--paper); }
+main { width: min(100% - 32px, 1016px); margin: 0 auto; padding: 40px 0 56px; }
+h1, h2, h3, p { margin: 0; font-size: 1em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.win { background: var(--paper); box-shadow: 0 -1px 0 0 var(--ink), 0 1px 0 0 var(--ink), -1px 0 0 0 var(--ink), 1px 0 0 0 var(--ink), 3px 3px 0 -1px var(--ink); }
+.win > header { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 6px; border-bottom: 1px solid var(--ink); }
+.box { flex: none; width: 11px; height: 11px; border: 1px solid var(--ink); }
+.stripe { flex: 1; min-width: 12px; height: 11px; background: repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 2px); }
+header h3, header .label { flex: none; max-width: 86%; padding: 0 6px; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hero .in { padding: 32px 28px 28px; }
+.logo { display: block; width: 296px; max-width: 100%; height: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.intro { margin-top: 24px; font-size: 17px; max-width: 56ch; }
+nav { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; text-transform: uppercase; letter-spacing: .08em; }
+form { margin-top: 24px; display: flex; gap: 10px; border: 1px solid var(--ink); padding: 9px 12px; }
+form:focus-within { outline: 1px solid var(--ink); }
+input { flex: 1; min-width: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; padding: 0; outline: none; }
+input::placeholder { color: var(--muted); opacity: 1; }
+#say { white-space: pre-wrap; overflow-x: auto; }
+#say:not(:empty) { margin-top: 14px; }
+section { margin-top: 48px; scroll-margin-top: 16px; }
+h2 { border-bottom: 1px dotted var(--ink); margin-bottom: 24px; }
+h2 span { display: inline-block; padding: 3px 12px; background: var(--ink); color: var(--paper); text-transform: uppercase; letter-spacing: .08em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, 320px); gap: 28px; }
+article { display: flex; flex-direction: column; width: 320px; max-width: 100%; scroll-margin: 60px; }
+.shot, .shot:hover { display: block; aspect-ratio: 4 / 3; border-bottom: 1px solid var(--ink); background: #000; }
+.shot img { display: block; width: 100%; height: 100%; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; }
+.price { font-weight: 700; }
+.links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.main { padding: 5px 12px; background: var(--ink); color: var(--paper); text-decoration: none; }
+.main:hover { background: var(--paper); color: var(--ink); outline: 1px solid var(--ink); }
+.soon { color: var(--muted); }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px dotted var(--ink); }
+footer p { display: inline; background: var(--paper); }
+@media (max-width: 719px) { main { padding-top: 20px; } .hero .in { padding: 24px 18px 20px; } .grid { justify-content: center; } }
+@media (max-width: 351px) { .grid { grid-template-columns: 100%; } }
+
+.path { margin: 0 0 20px; } .path span, .path a { background: var(--paper); }
+.path a:hover { background: var(--ink); }
+.hero h1 { font-size: 26px; line-height: 1.25; max-width: 40ch; text-wrap: balance; }
+.hero .split { display: flex; flex-wrap: wrap; gap: 24px 40px; } .split > div { flex: 1 1 340px; } .split > img { flex: none; width: 320px; max-width: 100%; height: auto; align-self: flex-start; border: 1px solid var(--ink); }
+.hero .intro { margin-top: 14px; } .hero .price { margin-top: 18px; font-size: 17px; } .hero .links { margin-top: 0; padding-top: 14px; }
+.media { display: grid; gap: 24px; margin-top: 28px; }
+@media (min-width: 860px) { .media { grid-template-columns: 1fr 1fr; } .media > :first-child, .media > .sound:nth-last-child(1):nth-child(odd) { grid-column: 1 / -1; } .media:has(> .sound:first-child:not(:only-child)) > :first-child { grid-column: auto; } }
+figure { margin: 0; } figure img, figure video { display: block; width: 100%; height: auto; background: #000; }
+figcaption { padding: 8px 14px; border-top: 1px solid var(--ink); }
+.sound { padding: 12px 14px 14px; } .sound p { margin-bottom: 8px; } audio { display: block; width: 100%; }
+.text { padding: 20px 24px 22px; } .text ul { margin: 0; padding-left: 2ch; list-style: "- "; } .text li { padding-left: 0; margin: 0 0 6px; max-width: 74ch; }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; } dt, dd { margin: 0; padding: 7px 0; border-top: 1px dotted var(--ink); } dt { font-weight: 700; padding-right: 28px; }
+dt:first-of-type, dd:first-of-type { border-top: 0; }
+.qa h3 { margin-top: 22px; } .qa h3:first-child { margin-top: 0; } .qa p { margin-top: 4px; max-width: 74ch; }
+.more { margin-top: 28px; } .more .text { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .more p { flex: 1 1 40ch; }
+@media (max-width: 719px) { .hero h1 { font-size: 21px; } .text { padding: 16px 16px 18px; } dl { grid-template-columns: 1fr; } dd { border-top: 0; padding-top: 0; } }
+</style>
+</head>
+<body>
+<main>
+<p class="path"><a href="../">P2X Lab</a><span> / <a href="../#tiles">Game tilesets</a></span></p>
+<div class="win hero"><header><i class="box"></i><span class="label">ISO TILES: Grassland + Desert</span><i class="stripe"></i></header><div class="in split"><div>
+<h1>Isometric tileset: grassland and desert</h1>
+<p class="intro">160 transparent sprites for 2D games, with shores, beaches, roads and trails that join without seams. Rendered from 3D in one consistent style.</p>
+<p class="price">$5.99</p>
+<p class="links"><a class="main" href="https://p2xstudio.itch.io/iso-tiles">Buy on itch.io, $5.99</a> <a href="https://p2xstudio.itch.io/iso-tiles-free-sample">Try the free sample</a></p>
+</div></div></div>
+<div class="media"><figure class="win"><img src="../img/pages/iso-tiles-0.webp" width="1200" height="820" alt="A grassland map built from the tiles"><figcaption>A grassland map built from the tiles</figcaption></figure><figure class="win"><img src="../img/pages/iso-tiles-1.webp" width="1200" height="700" loading=lazy alt="A desert map built from the tiles"><figcaption>A desert map built from the tiles</figcaption></figure></div>
+
+<section><h2><span>What is inside</span></h2>
+<div class="win"><header><i class="box"></i><span class="label">iso-tiles</span><i class="stripe"></i></header><div class="text"><ul><li>Grassland (80): 17 ground tiles, 36 transitions, a cliff, 4 ramps, 21 props and a house</li><li>Desert (80): 17 ground tiles, 36 transitions, a cliff, 4 ramps, 21 props and an adobe house</li><li>Single PNGs, sprite sheets and a JSON atlas with pivots</li></ul></div></div></section>
+<section><h2><span>Facts</span></h2>
+<div class="win"><header><i class="box"></i><span class="label">facts</span><i class="stripe"></i></header><div class="text"><dl><dt>Price</dt><dd>$5.99, one purchase</dd><dt>Size</dt><dd>128 px (ground diamond 128 x 64) and 256 px</dd><dt>Free sample</dt><dd>18 sprites, public domain (CC0)</dd><dt>Licence</dt><dd>any number of commercial games, edit freely. No credit needed. Don&#x27;t resell the sprites or train AI on them</dd></dl></div></div></section>
+<section class="qa"><h2><span>Questions</span></h2>
+<div class="win"><header><i class="box"></i><span class="label">questions</span><i class="stripe"></i></header><div class="text"><h3>What tile size should I set in my engine?</h3><p>The ground diamond is 128 x 64 pixels in the small size and 256 x 128 in the large one, a standard 2:1 isometric grid.</p><h3>How do the autotile transitions work?</h3><p>Each pair of grounds has 4 edges, 4 outer corners and 4 inner corners. The readme has a simple rule that picks the right tile from its neighbours.</p><h3>Does it include Unity or Godot tilemaps?</h3><p>No. You get PNG files and JSON atlases, which any 2D engine can load.</p><h3>Are there characters or animations?</h3><p>No. The pack is terrain, props and buildings.</p><h3>Do these fit with the winter pack?</h3><p>Yes. <a href="../iso-tiles-winter/">ISO TILES: Winter</a> has the same projection, tile size and pivots.</p></div></div></section>
+<div class="win more"><header><i class="box"></i><span class="label">see also</span><i class="stripe"></i></header><div class="text"><p><a href="../iso-tiles-3d/">ISO TILES 3D</a>, <a href="../iso-tiles-winter/">ISO TILES: Winter</a>, <a href="../iso-tiles-pixel/">ISO TILES: Pixel</a></p></div></div>
+<footer><p>Another question? Write to <a href="mailto:p2xlab@gmail.com">p2xlab@gmail.com</a>. Prices are in US dollars, before any sale. Updated 27 December 2026.</p></footer>
+</main>
+</body>
+</html>
