@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free overlay maker: subscribe buttons and lower thirds with transparency</title>
+<meta name="description" content="Make an animated subscribe button, lower third, arrow or counter in your browser and export it with a transparent background. Free, no account, no watermark.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://lab.p2x.lol/overlay-maker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="P2X Lab">
+<meta property="og:title" content="Free overlay maker: subscribe buttons and lower thirds with transparency">
+<meta property="og:description" content="Make an animated subscribe button, lower third, arrow or counter in your browser and export it with a transparent background. Free, no account, no watermark.">
+<meta property="og:url" content="https://lab.p2x.lol/overlay-maker/">
+<meta property="og:image" content="https://lab.p2x.lol/img/overlay-maker.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM2 4h1v1H2zM1 5h1v1H1zM4 6h3v1H4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "Overlay Maker", "description": "Make an animated subscribe button, lower third, arrow or counter in your browser and export it with a transparent background. Free, no account, no watermark.", "url": "https://lab.p2x.lol/overlay-maker/", "image": "https://lab.p2x.lol/img/overlay-maker.webp", "sameAs": ["https://lab.p2x.lol/maker/"], "brand": {"@type": "Brand", "name": "P2X Lab"}, "offers": [{"@type": "Offer", "price": "0.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://lab.p2x.lol/maker/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which format should I export?", "acceptedAnswer": {"@type": "Answer", "text": "MOV for a video editor. PNG frames if your editor does not read that MOV: import the folder as an image sequence. WebM for web pages and for OBS."}}, {"@type": "Question", "name": "Why does my WebM have a black background in my video editor?", "acceptedAnswer": {"@type": "Answer", "text": "Many editors read the picture in a WebM file but ignore its transparency. Export MOV or PNG frames instead."}}, {"@type": "Question", "name": "Is there a watermark or a limit?", "acceptedAnswer": {"@type": "Answer", "text": "No. The files are clean and you can export as many as you like."}}, {"@type": "Question", "name": "Can I use the result in paid work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in any video, also for clients. No credit needed."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "P2X Lab", "item": "https://lab.p2x.lol/"}, {"@type": "ListItem", "position": 2, "name": "Overlay Maker", "item": "https://lab.p2x.lol/overlay-maker/"}]}]}</script>
+<style>
+/* 1-bit ink on paper, notched pixel windows and dotted rules: the look of Glyphcast. System fonts only. */
+:root { --paper: #fff; --ink: #000; --muted: #595959; --dot: #e4e4e4; }
+@media (prefers-color-scheme: dark) { :root { --paper: #121212; --ink: #e9e9e6; --muted: #a3a39f; --dot: #262626; } }
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 15px/1.55 ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; color: var(--ink); overflow-wrap: break-word;
+  background: conic-gradient(var(--dot) 25%, transparent 0 50%, var(--dot) 0 75%, transparent 0) 0 0 / 4px 4px var(--paper); }
+main { width: min(100% - 32px, 1016px); margin: 0 auto; padding: 40px 0 56px; }
+h1, h2, h3, p { margin: 0; font-size: 1em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.win { background: var(--paper); box-shadow: 0 -1px 0 0 var(--ink), 0 1px 0 0 var(--ink), -1px 0 0 0 var(--ink), 1px 0 0 0 var(--ink), 3px 3px 0 -1px var(--ink); }
+.win > header { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 6px; border-bottom: 1px solid var(--ink); }
+.box { flex: none; width: 11px; height: 11px; border: 1px solid var(--ink); }
+.stripe { flex: 1; min-width: 12px; height: 11px; background: repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 2px); }
+header h3, header .label { flex: none; max-width: 86%; padding: 0 6px; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hero .in { padding: 32px 28px 28px; }
+.logo { display: block; width: 296px; max-width: 100%; height: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.intro { margin-top: 24px; font-size: 17px; max-width: 56ch; }
+nav { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; text-transform: uppercase; letter-spacing: .08em; }
+form { margin-top: 24px; display: flex; gap: 10px; border: 1px solid var(--ink); padding: 9px 12px; }
+form:focus-within { outline: 1px solid var(--ink); }
+input { flex: 1; min-width: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; padding: 0; outline: none; }
+input::placeholder { color: var(--muted); opacity: 1; }
+#say { white-space: pre-wrap; overflow-x: auto; }
+#say:not(:empty) { margin-top: 14px; }
+section { margin-top: 48px; scroll-margin-top: 16px; }
+h2 { border-bottom: 1px dotted var(--ink); margin-bottom: 24px; }
+h2 span { display: inline-block; padding: 3px 12px; background: var(--ink); color: var(--paper); text-transform: uppercase; letter-spacing: .08em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, 320px); gap: 28px; }
+article { display: flex; flex-direction: column; width: 320px; max-width: 100%; scroll-margin: 60px; }
+.shot, .shot:hover { display: block; aspect-ratio: 4 / 3; border-bottom: 1px solid var(--ink); background: #000; }
+.shot img { display: block; width: 100%; height: 100%; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; }
+.price { font-weight: 700; }
+.links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.main { padding: 5px 12px; background: var(--ink); color: var(--paper); text-decoration: none; }
+.main:hover { background: var(--paper); color: var(--ink); outline: 1px solid var(--ink); }
+.soon { color: var(--muted); }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px dotted var(--ink); }
+footer p { display: inline; background: var(--paper); }
+@media (max-width: 719px) { main { padding-top: 20px; } .hero .in { padding: 24px 18px 20px; } .grid { justify-content: center; } }
+@media (max-width: 351px) { .grid { grid-template-columns: 100%; } }
+
+.path { margin: 0 0 20px; } .path span, .path a { background: var(--paper); }
+.path a:hover { background: var(--ink); }
+.hero h1 { font-size: 26px; line-height: 1.25; max-width: 40ch; text-wrap: balance; }
+.hero .split { display: flex; flex-wrap: wrap; gap: 24px 40px; } .split > div { flex: 1 1 340px; } .split > img { flex: none; width: 320px; max-width: 100%; height: auto; align-self: flex-start; border: 1px solid var(--ink); }
+.hero .intro { margin-top: 14px; } .hero .price { margin-top: 18px; font-size: 17px; } .hero .links { margin-top: 0; padding-top: 14px; }
+.media { display: grid; gap: 24px; margin-top: 28px; }
+@media (min-width: 860px) { .media { grid-template-columns: 1fr 1fr; } .media > :first-child, .media > .sound:nth-last-child(1):nth-child(odd) { grid-column: 1 / -1; } .media:has(> .sound:first-child:not(:only-child)) > :first-child { grid-column: auto; } }
+figure { margin: 0; } figure img, figure video { display: block; width: 100%; height: auto; background: #000; }
+figcaption { padding: 8px 14px; border-top: 1px solid var(--ink); }
+.sound { padding: 12px 14px 14px; } .sound p { margin-bottom: 8px; } audio { display: block; width: 100%; }
+.text { padding: 20px 24px 22px; } .text ul { margin: 0; padding-left: 2ch; list-style: "- "; } .text li { padding-left: 0; margin: 0 0 6px; max-width: 74ch; }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; } dt, dd { margin: 0; padding: 7px 0; border-top: 1px dotted var(--ink); } dt { font-weight: 700; padding-right: 28px; }
+dt:first-of-type, dd:first-of-type { border-top: 0; }
+.qa h3 { margin-top: 22px; } .qa h3:first-child { margin-top: 0; } .qa p { margin-top: 4px; max-width: 74ch; }
+.more { margin-top: 28px; } .more .text { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .more p { flex: 1 1 40ch; }
+@media (max-width: 719px) { .hero h1 { font-size: 21px; } .text { padding: 16px 16px 18px; } dl { grid-template-columns: 1fr; } dd { border-top: 0; padding-top: 0; } }
+
+.embed { margin-top: 28px; } .embed iframe { display: block; width: 100%; height: 640px; border: 0; background: var(--paper); }
+.embed p { padding: 10px 14px; border-top: 1px solid var(--ink); }
+.maker iframe { height: 760px; }
+@media (max-width: 719px) { .embed iframe { height: 520px; } .maker iframe { height: 620px; } }
+@media (min-width: 860px) { .media > figure:last-child:nth-child(even) { grid-column: 1 / -1; } }
+.pair { display: grid; gap: 24px; margin-top: 28px; }
+@media (min-width: 860px) { .pair { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<p class="path"><a href="../">P2X Lab</a><span> / <a href="../#video">Video titles and overlays</a></span></p>
+<div class="win hero"><header><i class="box"></i><span class="label">Overlay Maker</span><i class="stripe"></i></header><div class="in split"><div>
+<h1>Make a transparent video overlay in your browser</h1>
+<p class="intro">Pick one of 12 animated overlays, type your text, choose your colours and export a transparent MOV, PNG frames or WebM. Nothing is uploaded: the file is made on your own computer.</p>
+<p class="price">free</p>
+<p class="links"><a class="main" href="https://lab.p2x.lol/maker/">Use in the browser</a></p>
+</div><img src="../img/overlay-maker.webp" width="640" height="480" alt="Overlay Maker"></div></div>
+
+<div class="win embed maker"><header><i class="box"></i><span class="label">overlay maker</span><i class="stripe"></i></header><iframe src="../maker/" title="Overlay Maker: make a transparent video overlay" allow="autoplay" loading="lazy"></iframe><p><a href="../maker/">Open the overlay maker on its own page</a></p></div>
+<div class="win more"><header><i class="box"></i><span class="label">see also</span><i class="stripe"></i></header><div class="text"><p>All 106 overlays, 120 matching sounds and the offline version of this tool are in the Creator Kit.</p><a class="main" href="../creator-kit/">Creator Kit</a></div></div>
+<section><h2><span>What is inside</span></h2>
+<div class="win"><header><i class="box"></i><span class="label">overlay-maker</span><i class="stripe"></i></header><div class="text"><ul><li>12 overlays: subscribe button, lower third, arrow, circle marker, countdown and more</li><li>Text, colours, size, position, length and frame rate can be changed</li><li>1920x1080, 1080x1920, 1080x1080 and 3840x2160, at 24 to 60 frames per second</li></ul></div></div></section>
+<section><h2><span>Facts</span></h2>
+<div class="win"><header><i class="box"></i><span class="label">facts</span><i class="stripe"></i></header><div class="text"><dl><dt>Price</dt><dd>free</dd><dt>Account</dt><dd>none. No watermark, no limit on exports</dd><dt>Your data</dt><dd>everything runs in your browser. No text or video is sent anywhere</dd><dt>Use</dt><dd>personal and commercial videos, no credit needed</dd></dl></div></div></section>
+<section class="qa"><h2><span>Questions</span></h2>
+<div class="win"><header><i class="box"></i><span class="label">questions</span><i class="stripe"></i></header><div class="text"><h3>Which format should I export?</h3><p>MOV for a video editor. PNG frames if your editor does not read that MOV: import the folder as an image sequence. WebM for web pages and for OBS.</p><h3>Why does my WebM have a black background in my video editor?</h3><p>Many editors read the picture in a WebM file but ignore its transparency. Export MOV or PNG frames instead.</p><h3>Is there a watermark or a limit?</h3><p>No. The files are clean and you can export as many as you like.</p><h3>Can I use the result in paid work?</h3><p>Yes, in any video, also for clients. No credit needed.</p></div></div></section>
+
+<footer><p>Another question? Write to <a href="mailto:p2xlab@gmail.com">p2xlab@gmail.com</a>. Prices are in US dollars, before any sale. Updated 27 December 2026.</p></footer>
+</main>
+</body>
+</html>
