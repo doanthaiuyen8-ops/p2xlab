@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluetooth speaker turns off after a few minutes? Fix it on Windows</title>
+<meta name="description" content="The auto-off timer is inside the speaker. Check its setting, try the Windows fixes, then keep it awake from your PC with a free tool if you need to.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://lab.p2x.lol/bluetooth-speaker-turns-off/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="P2X Lab">
+<meta property="og:title" content="Bluetooth speaker turns off after a few minutes? Fix it on Windows">
+<meta property="og:description" content="The auto-off timer is inside the speaker. Check its setting, try the Windows fixes, then keep it awake from your PC with a free tool if you need to.">
+<meta property="og:url" content="https://lab.p2x.lol/bluetooth-speaker-turns-off/">
+<meta property="og:image" content="https://lab.p2x.lol/img/waketone.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM2 4h1v1H2zM1 5h1v1H1zM4 6h3v1H4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is the first second of a sound cut off?", "acceptedAnswer": {"@type": "Answer", "text": "The speaker or the link has most likely gone into power saving and needs a moment to wake. Users on Microsoft's Q&A site describe the same thing, and the most popular workaround there is to keep a silent sound playing."}}, {"@type": "Question", "name": "Will I hear the signal?", "acceptedAnswer": {"@type": "Answer", "text": "It is meant to be too quiet to hear, but that depends on the device and the volume. Use the test button to check."}}, {"@type": "Question", "name": "Does it work with USB speakers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. WakeTone works with Bluetooth and USB speakers, several at once."}}, {"@type": "Question", "name": "Does it keep working after the PC sleeps?", "acceptedAnswer": {"@type": "Answer", "text": "It carries on when Windows wakes up or the speaker reconnects."}}, {"@type": "Question", "name": "My speaker turns off while connected to my phone. Will this help?", "acceptedAnswer": {"@type": "Answer", "text": "No. WakeTone runs on a Windows PC. For a phone, look for the setting in the speaker or its app."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "P2X Lab", "item": "https://lab.p2x.lol/"}, {"@type": "ListItem", "position": 2, "name": "Stop your Bluetooth speaker turning off when it is quiet", "item": "https://lab.p2x.lol/bluetooth-speaker-turns-off/"}]}]}</script>
+<style>
+/* 1-bit ink on paper, notched pixel windows and dotted rules: the look of Glyphcast. System fonts only. */
+:root { --paper: #fff; --ink: #000; --muted: #595959; --dot: #e4e4e4; }
+@media (prefers-color-scheme: dark) { :root { --paper: #121212; --ink: #e9e9e6; --muted: #a3a39f; --dot: #262626; } }
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 15px/1.55 ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; color: var(--ink); overflow-wrap: break-word;
+  background: conic-gradient(var(--dot) 25%, transparent 0 50%, var(--dot) 0 75%, transparent 0) 0 0 / 4px 4px var(--paper); }
+main { width: min(100% - 32px, 1016px); margin: 0 auto; padding: 40px 0 56px; }
+h1, h2, h3, p { margin: 0; font-size: 1em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.win { background: var(--paper); box-shadow: 0 -1px 0 0 var(--ink), 0 1px 0 0 var(--ink), -1px 0 0 0 var(--ink), 1px 0 0 0 var(--ink), 3px 3px 0 -1px var(--ink); }
+.win > header { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 6px; border-bottom: 1px solid var(--ink); }
+.box { flex: none; width: 11px; height: 11px; border: 1px solid var(--ink); }
+.stripe { flex: 1; min-width: 12px; height: 11px; background: repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 2px); }
+header h3, header .label { flex: none; max-width: 86%; padding: 0 6px; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hero .in { padding: 32px 28px 28px; }
+.logo { display: block; width: 296px; max-width: 100%; height: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.intro { margin-top: 24px; font-size: 17px; max-width: 56ch; }
+nav { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; text-transform: uppercase; letter-spacing: .08em; }
+form { margin-top: 24px; display: flex; gap: 10px; border: 1px solid var(--ink); padding: 9px 12px; }
+form:focus-within { outline: 1px solid var(--ink); }
+input { flex: 1; min-width: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; padding: 0; outline: none; }
+input::placeholder { color: var(--muted); opacity: 1; }
+#say { white-space: pre-wrap; overflow-x: auto; }
+#say:not(:empty) { margin-top: 14px; }
+section { margin-top: 48px; scroll-margin-top: 16px; }
+h2 { border-bottom: 1px dotted var(--ink); margin-bottom: 24px; }
+h2 span { display: inline-block; padding: 3px 12px; background: var(--ink); color: var(--paper); text-transform: uppercase; letter-spacing: .08em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, 320px); gap: 28px; }
+article { display: flex; flex-direction: column; width: 320px; max-width: 100%; scroll-margin: 60px; }
+.shot, .shot:hover { display: block; aspect-ratio: 4 / 3; border-bottom: 1px solid var(--ink); background: #000; }
+.shot img { display: block; width: 100%; height: 100%; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; }
+.price { font-weight: 700; }
+.links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.main { padding: 5px 12px; background: var(--ink); color: var(--paper); text-decoration: none; }
+.main:hover { background: var(--paper); color: var(--ink); outline: 1px solid var(--ink); }
+.soon { color: var(--muted); }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px dotted var(--ink); }
+footer p { display: inline; background: var(--paper); }
+@media (max-width: 719px) { main { padding-top: 20px; } .hero .in { padding: 24px 18px 20px; } .grid { justify-content: center; } }
+@media (max-width: 351px) { .grid { grid-template-columns: 100%; } }
+
+.path { margin: 0 0 20px; } .path span, .path a { background: var(--paper); }
+.path a:hover { background: var(--ink); }
+.hero h1 { font-size: 26px; line-height: 1.25; max-width: 40ch; text-wrap: balance; }
+.hero .split { display: flex; flex-wrap: wrap; gap: 24px 40px; } .split > div { flex: 1 1 340px; } .split > img { flex: none; width: 320px; max-width: 100%; height: auto; align-self: flex-start; border: 1px solid var(--ink); }
+.hero .intro { margin-top: 14px; } .hero .price { margin-top: 18px; font-size: 17px; } .hero .links { margin-top: 0; padding-top: 14px; }
+.media { display: grid; gap: 24px; margin-top: 28px; }
+@media (min-width: 860px) { .media { grid-template-columns: 1fr 1fr; } .media > :first-child, .media > .sound:nth-last-child(1):nth-child(odd) { grid-column: 1 / -1; } .media:has(> .sound:first-child:not(:only-child)) > :first-child { grid-column: auto; } }
+figure { margin: 0; } figure img, figure video { display: block; width: 100%; height: auto; background: #000; }
+figcaption { padding: 8px 14px; border-top: 1px solid var(--ink); }
+.sound { padding: 12px 14px 14px; } .sound p { margin-bottom: 8px; } audio { display: block; width: 100%; }
+.text { padding: 20px 24px 22px; } .text ul { margin: 0; padding-left: 2ch; list-style: "- "; } .text li { padding-left: 0; margin: 0 0 6px; max-width: 74ch; }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; } dt, dd { margin: 0; padding: 7px 0; border-top: 1px dotted var(--ink); } dt { font-weight: 700; padding-right: 28px; }
+dt:first-of-type, dd:first-of-type { border-top: 0; }
+.qa h3 { margin-top: 22px; } .qa h3:first-child { margin-top: 0; } .qa p { margin-top: 4px; max-width: 74ch; }
+.more { margin-top: 28px; } .more .text { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .more p { flex: 1 1 40ch; }
+@media (max-width: 719px) { .hero h1 { font-size: 21px; } .text { padding: 16px 16px 18px; } dl { grid-template-columns: 1fr; } dd { border-top: 0; padding-top: 0; } }
+
+.text p { margin: 0 0 10px; max-width: 74ch; } .text p:last-child { margin-bottom: 0; }
+.text ol { margin: 0 0 10px; padding-left: 3ch; } .text ol li { margin: 0 0 6px; max-width: 72ch; }
+.text ul { margin-bottom: 10px; } .text > :last-child { margin-bottom: 0; }
+code { overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 12px; } th, td { text-align: left; vertical-align: top; padding: 7px 18px 7px 0; border-top: 1px dotted var(--ink); }
+thead th { border-top: 0; }
+@media (max-width: 719px) { thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } table, tbody, tr, td { display: block; } tr { border-top: 1px dotted var(--ink); padding: 7px 0; }
+  td { border: 0; padding: 1px 0; } td:first-child { font-weight: 700; } td:not(:first-child)::before { content: attr(data-label) ": "; color: var(--muted); } }
+
+.embed { margin-top: 28px; } .embed iframe { display: block; width: 100%; height: 640px; border: 0; background: var(--paper); }
+.embed p { padding: 10px 14px; border-top: 1px solid var(--ink); }
+.maker iframe { height: 760px; }
+@media (max-width: 719px) { .embed iframe { height: 520px; } .maker iframe { height: 620px; } }
+@media (min-width: 860px) { .media > figure:last-child:nth-child(even) { grid-column: 1 / -1; } }
+.pair { display: grid; gap: 24px; margin-top: 28px; }
+@media (min-width: 860px) { .pair { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<p class="path"><a href="../">P2X Lab</a><span> / <a href="../#apps">Windows apps</a></span></p>
+<div class="win hero"><header><i class="box"></i><span class="label">bluetooth-speaker-turns-off</span><i class="stripe"></i></header><div class="in">
+<h1>Stop your Bluetooth speaker turning off when it is quiet</h1>
+<p class="intro">Turn off the auto power off setting in the speaker or its app, if it has one. The timer lives in the speaker, not in Windows. If your model will not let you change it, have your PC send a very quiet signal that keeps the speaker awake.</p><p class="links"><span><a class="main" href="../waketone/">Get WakeTone free</a></span> · sits in the Windows tray</p>
+</div></div>
+<div class="media one"><figure class="win"><img src="../img/pages/waketone-0.webp" width="1600" height="900" alt="WakeTone on Windows"><figcaption>WakeTone on Windows</figcaption></figure></div>
+<section><h2><span>First, check the speaker</span></h2><div class="win"><header><i class="box"></i><span class="label">bluetooth-speaker-turns-off</span><i class="stripe"></i></header><div class="text"><p>Look in the manual for &quot;auto power off&quot; or &quot;auto standby&quot;. As an example, Sony&#x27;s <a href="https://helpguide.sony.net/speaker/srs-xb41/v1/en2/contents/TP0001599365.html">SRS-XB41</a> switches off after about 15 minutes with no sound and no button presses, and the Sony Music Center app can turn that off. Other brands differ, and some have no setting.</p></div></div></section>
+<section><h2><span>Then try the Windows fixes</span></h2><div class="win"><header><i class="box"></i><span class="label">bluetooth-speaker-turns-off</span><i class="stripe"></i></header><div class="text"><p>These come from Microsoft&#x27;s page for <a href="https://support.microsoft.com/en-us/windows/hardware/bluetooth/bluetooth-keeps-disconnecting-in-windows">Bluetooth that keeps disconnecting</a>. They help when the PC is dropping the link.</p><ol><li>Open the <strong>Get Help</strong> app and run the Bluetooth troubleshooter.</li><li>Select the battery icon on the taskbar and turn off <strong>Energy Saver</strong> if it is on.</li><li>Open <strong>Device Manager</strong>, expand Bluetooth, right-click your device, and on the <strong>Power Management</strong> tab clear <strong>Allow the computer to turn off this device to save power</strong>.</li><li>Press Windows key + R, type <code>services.msc</code>, and restart <strong>Bluetooth Support Service</strong>.</li><li>In Device Manager, right-click the device and choose <strong>Update driver</strong>.</li></ol><p>None of these changes the timer inside the speaker.</p></div></div></section>
+<section><h2><span>If it still dozes off, keep it awake</span></h2><div class="win"><header><i class="box"></i><span class="label">bluetooth-speaker-turns-off</span><i class="stripe"></i></header><div class="text"><ol><li>Install WakeTone from the Microsoft Store and open it.</li><li>Check that your speaker is connected, then select it.</li><li>Open its <strong>Details</strong> and use <strong>Test signal</strong> to check whether you can hear anything.</li><li>Set the mode to <strong>Automatic</strong>. It starts quietly and can try a stronger signal if the speaker still turns off.</li><li>Pause it from the tray when you want the speaker to rest.</li></ol><p>WakeTone helps with many speakers, not all of them. Each maker decides what counts as silence.</p></div></div></section>
+<section><h2><span>Your options</span></h2><div class="win"><header><i class="box"></i><span class="label">bluetooth-speaker-turns-off</span><i class="stripe"></i></header><div class="text"><table><thead><tr><th>Option</th><th>Good at</th><th>Catch</th></tr></thead><tbody><tr><td data-label="Option">Speaker setting</td><td data-label="Good at">Fixes the cause, with nothing running</td><td data-label="Catch">Not every speaker has one</td></tr><tr><td data-label="Option">WakeTone</td><td data-label="Good at">Simple tray app, you choose which devices stay awake</td><td data-label="Catch">Windows only, results vary by speaker</td></tr><tr><td data-label="Option"><a href="https://veg.by/en/projects/soundkeeper/">Sound Keeper</a></td><td data-label="Good at">Free, more signal types to try, also USB, HDMI and S/PDIF outputs</td><td data-label="Catch">No window: you set it by file name or command line</td></tr><tr><td data-label="Option"><a href="https://learn.microsoft.com/en-us/answers/questions/4266617/bluetooth-speakers-and-headphones-delay-skipping-f">A silent audio file on repeat</a></td><td data-label="Good at">Nothing new to install</td><td data-label="Catch">A player has to stay open, and pure silence may not be enough</td></tr></tbody></table><p>A speaker that is kept awake uses more battery. A program that streams sound all the time can also stop a PC from going to sleep on its own, as Sound Keeper&#x27;s page explains, so check that yours still sleeps.</p></div></div></section>
+<section class="qa"><h2><span>Questions</span></h2><div class="win"><header><i class="box"></i><span class="label">questions</span><i class="stripe"></i></header><div class="text"><h3>Why is the first second of a sound cut off?</h3><p>The speaker or the link has most likely gone into power saving and needs a moment to wake. Users on Microsoft&#x27;s <a href="https://learn.microsoft.com/en-us/answers/questions/4266617/bluetooth-speakers-and-headphones-delay-skipping-f">Q&amp;A site</a> describe the same thing, and the most popular workaround there is to keep a silent sound playing.</p><h3>Will I hear the signal?</h3><p>It is meant to be too quiet to hear, but that depends on the device and the volume. Use the test button to check.</p><h3>Does it work with USB speakers?</h3><p>Yes. WakeTone works with Bluetooth and USB speakers, several at once.</p><h3>Does it keep working after the PC sleeps?</h3><p>It carries on when Windows wakes up or the speaker reconnects.</p><h3>My speaker turns off while connected to my phone. Will this help?</h3><p>No. WakeTone runs on a Windows PC. For a phone, look for the setting in the speaker or its app.</p></div></div></section>
+<footer><p>Another question? Write to <a href="mailto:p2xlab@gmail.com">p2xlab@gmail.com</a>. Updated 27 December 2026. Windows is a trademark of Microsoft. P2X Lab is not affiliated with Microsoft. <a href="/privacy/">Privacy</a></p></footer>
+</main>
+<script>if (self === top && location.hostname === 'lab.p2x.lol') { const s = document.createElement('script'); s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.setAttribute('data-cf-beacon', '{"token": "1e3efc18407a49f88e56f3c000e03eb7"}'); document.body.append(s); }</script>
+</body>
+</html>

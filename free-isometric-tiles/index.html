@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free isometric tiles (128 x 64) for Godot and other 2D engines, CC0</title>
+<meta name="description" content="18 free isometric sprites on a 128 x 64 grid, public domain, plus pixel art and 3D samples. How to set up an isometric TileMapLayer in Godot 4, step by step.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://lab.p2x.lol/free-isometric-tiles/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="P2X Lab">
+<meta property="og:title" content="Free isometric tiles (128 x 64) for Godot and other 2D engines, CC0">
+<meta property="og:description" content="18 free isometric sprites on a 128 x 64 grid, public domain, plus pixel art and 3D samples. How to set up an isometric TileMapLayer in Godot 4, step by step.">
+<meta property="og:url" content="https://lab.p2x.lol/free-isometric-tiles/">
+<meta property="og:image" content="https://lab.p2x.lol/img/iso-tiles.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM2 4h1v1H2zM1 5h1v1H1zM4 6h3v1H4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use these tiles in a commercial game?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The free samples are CC0, with no credit needed. The paid packs also allow commercial games, but you may not resell the art or train AI on it."}}, {"@type": "Question", "name": "What tile size do I set?", "acceptedAnswer": {"@type": "Answer", "text": "128 x 64 for the standard sprites, or 256 x 128 for the large ones. For the large set, also double the region size and Texture Origin."}}, {"@type": "Question", "name": "Why are there gaps or jagged steps between tiles?", "acceptedAnswer": {"@type": "Answer", "text": "Check that the tile size is 128 x 64, not the image size, and that every ground tile has the same Texture Origin."}}, {"@type": "Question", "name": "Why does my pixel art look blurry?", "acceptedAnswer": {"@type": "Answer", "text": "Set the texture filter to Nearest and zoom by whole numbers."}}, {"@type": "Question", "name": "Are there characters or animations?", "acceptedAnswer": {"@type": "Answer", "text": "No. The packs contain ground, props and buildings. The pixel pack adds a water shimmer."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "P2X Lab", "item": "https://lab.p2x.lol/"}, {"@type": "ListItem", "position": 2, "name": "Free isometric tiles for Godot and other 2D engines", "item": "https://lab.p2x.lol/free-isometric-tiles/"}]}]}</script>
+<style>
+/* 1-bit ink on paper, notched pixel windows and dotted rules: the look of Glyphcast. System fonts only. */
+:root { --paper: #fff; --ink: #000; --muted: #595959; --dot: #e4e4e4; }
+@media (prefers-color-scheme: dark) { :root { --paper: #121212; --ink: #e9e9e6; --muted: #a3a39f; --dot: #262626; } }
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 15px/1.55 ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; color: var(--ink); overflow-wrap: break-word;
+  background: conic-gradient(var(--dot) 25%, transparent 0 50%, var(--dot) 0 75%, transparent 0) 0 0 / 4px 4px var(--paper); }
+main { width: min(100% - 32px, 1016px); margin: 0 auto; padding: 40px 0 56px; }
+h1, h2, h3, p { margin: 0; font-size: 1em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.win { background: var(--paper); box-shadow: 0 -1px 0 0 var(--ink), 0 1px 0 0 var(--ink), -1px 0 0 0 var(--ink), 1px 0 0 0 var(--ink), 3px 3px 0 -1px var(--ink); }
+.win > header { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 6px; border-bottom: 1px solid var(--ink); }
+.box { flex: none; width: 11px; height: 11px; border: 1px solid var(--ink); }
+.stripe { flex: 1; min-width: 12px; height: 11px; background: repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 2px); }
+header h3, header .label { flex: none; max-width: 86%; padding: 0 6px; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hero .in { padding: 32px 28px 28px; }
+.logo { display: block; width: 296px; max-width: 100%; height: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.intro { margin-top: 24px; font-size: 17px; max-width: 56ch; }
+nav { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; text-transform: uppercase; letter-spacing: .08em; }
+form { margin-top: 24px; display: flex; gap: 10px; border: 1px solid var(--ink); padding: 9px 12px; }
+form:focus-within { outline: 1px solid var(--ink); }
+input { flex: 1; min-width: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; padding: 0; outline: none; }
+input::placeholder { color: var(--muted); opacity: 1; }
+#say { white-space: pre-wrap; overflow-x: auto; }
+#say:not(:empty) { margin-top: 14px; }
+section { margin-top: 48px; scroll-margin-top: 16px; }
+h2 { border-bottom: 1px dotted var(--ink); margin-bottom: 24px; }
+h2 span { display: inline-block; padding: 3px 12px; background: var(--ink); color: var(--paper); text-transform: uppercase; letter-spacing: .08em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, 320px); gap: 28px; }
+article { display: flex; flex-direction: column; width: 320px; max-width: 100%; scroll-margin: 60px; }
+.shot, .shot:hover { display: block; aspect-ratio: 4 / 3; border-bottom: 1px solid var(--ink); background: #000; }
+.shot img { display: block; width: 100%; height: 100%; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; }
+.price { font-weight: 700; }
+.links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.main { padding: 5px 12px; background: var(--ink); color: var(--paper); text-decoration: none; }
+.main:hover { background: var(--paper); color: var(--ink); outline: 1px solid var(--ink); }
+.soon { color: var(--muted); }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px dotted var(--ink); }
+footer p { display: inline; background: var(--paper); }
+@media (max-width: 719px) { main { padding-top: 20px; } .hero .in { padding: 24px 18px 20px; } .grid { justify-content: center; } }
+@media (max-width: 351px) { .grid { grid-template-columns: 100%; } }
+
+.path { margin: 0 0 20px; } .path span, .path a { background: var(--paper); }
+.path a:hover { background: var(--ink); }
+.hero h1 { font-size: 26px; line-height: 1.25; max-width: 40ch; text-wrap: balance; }
+.hero .split { display: flex; flex-wrap: wrap; gap: 24px 40px; } .split > div { flex: 1 1 340px; } .split > img { flex: none; width: 320px; max-width: 100%; height: auto; align-self: flex-start; border: 1px solid var(--ink); }
+.hero .intro { margin-top: 14px; } .hero .price { margin-top: 18px; font-size: 17px; } .hero .links { margin-top: 0; padding-top: 14px; }
+.media { display: grid; gap: 24px; margin-top: 28px; }
+@media (min-width: 860px) { .media { grid-template-columns: 1fr 1fr; } .media > :first-child, .media > .sound:nth-last-child(1):nth-child(odd) { grid-column: 1 / -1; } .media:has(> .sound:first-child:not(:only-child)) > :first-child { grid-column: auto; } }
+figure { margin: 0; } figure img, figure video { display: block; width: 100%; height: auto; background: #000; }
+figcaption { padding: 8px 14px; border-top: 1px solid var(--ink); }
+.sound { padding: 12px 14px 14px; } .sound p { margin-bottom: 8px; } audio { display: block; width: 100%; }
+.text { padding: 20px 24px 22px; } .text ul { margin: 0; padding-left: 2ch; list-style: "- "; } .text li { padding-left: 0; margin: 0 0 6px; max-width: 74ch; }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; } dt, dd { margin: 0; padding: 7px 0; border-top: 1px dotted var(--ink); } dt { font-weight: 700; padding-right: 28px; }
+dt:first-of-type, dd:first-of-type { border-top: 0; }
+.qa h3 { margin-top: 22px; } .qa h3:first-child { margin-top: 0; } .qa p { margin-top: 4px; max-width: 74ch; }
+.more { margin-top: 28px; } .more .text { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .more p { flex: 1 1 40ch; }
+@media (max-width: 719px) { .hero h1 { font-size: 21px; } .text { padding: 16px 16px 18px; } dl { grid-template-columns: 1fr; } dd { border-top: 0; padding-top: 0; } }
+
+.text p { margin: 0 0 10px; max-width: 74ch; } .text p:last-child { margin-bottom: 0; }
+.text ol { margin: 0 0 10px; padding-left: 3ch; } .text ol li { margin: 0 0 6px; max-width: 72ch; }
+.text ul { margin-bottom: 10px; } .text > :last-child { margin-bottom: 0; }
+code { overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 12px; } th, td { text-align: left; vertical-align: top; padding: 7px 18px 7px 0; border-top: 1px dotted var(--ink); }
+thead th { border-top: 0; }
+@media (max-width: 719px) { thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } table, tbody, tr, td { display: block; } tr { border-top: 1px dotted var(--ink); padding: 7px 0; }
+  td { border: 0; padding: 1px 0; } td:first-child { font-weight: 700; } td:not(:first-child)::before { content: attr(data-label) ": "; color: var(--muted); } }
+
+.embed { margin-top: 28px; } .embed iframe { display: block; width: 100%; height: 640px; border: 0; background: var(--paper); }
+.embed p { padding: 10px 14px; border-top: 1px solid var(--ink); }
+.maker iframe { height: 760px; }
+@media (max-width: 719px) { .embed iframe { height: 520px; } .maker iframe { height: 620px; } }
+@media (min-width: 860px) { .media > figure:last-child:nth-child(even) { grid-column: 1 / -1; } }
+.pair { display: grid; gap: 24px; margin-top: 28px; }
+@media (min-width: 860px) { .pair { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<p class="path"><a href="../">P2X Lab</a><span> / <a href="../#tiles">Game tilesets</a></span></p>
+<div class="win hero"><header><i class="box"></i><span class="label">free-isometric-tiles</span><i class="stripe"></i></header><div class="in">
+<h1>Free isometric tiles for Godot and other 2D engines</h1>
+<p class="intro">Our free sample has 18 isometric sprites on a 128 x 64 grid, grassland and desert, as transparent PNG files. It is public domain (CC0), so you can use it in a commercial game without credit.</p><p class="links"><span><a class="main" href="https://p2xstudio.itch.io/iso-tiles-free-sample">Download the free isometric tiles</a></span> · two small zips, 128 px and 256 px PNG with a JSON atlas</p><p class="intro">Also free: a <a href="https://p2xstudio.itch.io/iso-tiles-pixel-free-sample">pixel art sample</a> (10 sprites, 32 and 64 px) and a <a href="https://p2xstudio.itch.io/iso-tiles-3d-free-sample">3D sample</a> (24 low-poly models, FBX, GLB and OBJ).</p>
+</div></div>
+<div class="media one"><figure class="win"><img src="../img/pages/iso-tiles-0.webp" width="1200" height="820" alt="A map built from the full Grassland set. The free sample has 18 of the pieces"><figcaption>A map built from the full Grassland set. The free sample has 18 of the pieces</figcaption></figure></div>
+<section><h2><span>What you get</span></h2><div class="win"><header><i class="box"></i><span class="label">free-isometric-tiles</span><i class="stripe"></i></header><div class="text"><ul><li><strong>Grassland, 8 sprites:</strong> grass, flowers, dirt, water, a road, one shore piece, a tree and a crate</li><li><strong>Desert, 10 sprites:</strong> two kinds of sand, cracked ground, oasis water, a road, one oasis edge, a palm, a cactus, a tent and a campfire</li></ul><p>Unzip the two into separate folders, because both contain a <code>path_nwse.png</code>.</p></div></div></section>
+<section><h2><span>Set up an isometric map in Godot 4</span></h2><div class="win"><header><i class="box"></i><span class="label">free-isometric-tiles</span><i class="stripe"></i></header><div class="text"><p>Use a TileMapLayer node. The older TileMap node is <a href="https://docs.godotengine.org/en/stable/classes/class_tilemap.html">deprecated</a>.</p><ol><li>Add a <strong>TileMapLayer</strong> node and give it a new <strong>TileSet</strong> in the Inspector.</li><li>In the TileSet, set <strong>Tile Shape</strong> to Isometric, <strong>Tile Layout</strong> to Diamond Down and <strong>Tile Size</strong> to 128 x 64.</li><li>Open the <strong>TileSet</strong> panel at the bottom and drag the ground PNGs from <code>png_128</code> into it. Answer No when asked to create tiles automatically.</li><li>For each one, set <strong>Texture Region Size</strong> to 128 x 96. Then pick <strong>Create Tiles in Non-Transparent Texture Regions</strong> from the three-dots menu.</li><li>In Select mode, click the tile and set <strong>Texture Origin</strong> to (0, -16).</li><li>On the layer, turn on <strong>Y Sort Enabled</strong> under CanvasItem, Ordering.</li><li>Open the <strong>TileMap</strong> panel and paint.</li></ol><p>For trees and other props, add a second TileMapLayer with the same TileSet, below the first one in the scene tree. Drag the prop PNGs in the same way, but give them a region of 128 x 160 and a Texture Origin of (0, 44). Turn on Y Sort for both layers and their parent node.</p><p>The steps follow the Godot 4 documentation, and menu names can change between versions. The packs contain no Godot project files, so you build the TileSet once and save it for reuse.</p></div></div></section>
+<section><h2><span>In other engines</span></h2><div class="win"><header><i class="box"></i><span class="label">free-isometric-tiles</span><i class="stripe"></i></header><div class="text"><p>The centre of cell (c, r) is at x = (c - r) * 64 and y = (c + r) * 32. Draw each sprite at that point minus its pivot: (64, 32) for ground and (64, 124) for props. Draw back to front, lowest c + r first. The JSON atlas lists the pivots.</p></div></div></section>
+<section><h2><span>Other free isometric tiles</span></h2><div class="win"><header><i class="box"></i><span class="label">free-isometric-tiles</span><i class="stripe"></i></header><div class="text"><table><thead><tr><th>Source</th><th>What you get</th><th>Better at</th></tr></thead><tbody><tr><td data-label="Source"><a href="https://kenney-assets.itch.io/isometric-blocks">Kenney Isometric Blocks</a></td><td data-label="What you get">Over 130 block tiles, CC0</td><td data-label="Better at">Far more blocks</td></tr><tr><td data-label="Source"><a href="https://screamingbrainstudios.itch.io/isotilepack">Screaming Brain Studios floor pack</a></td><td data-label="What you get">1,008 flat floor tiles in 128 x 64 and 256 x 128, CC0</td><td data-label="Better at">Variety of materials, and Tiled tile sets. The backgrounds are magenta</td></tr><tr><td data-label="Source">Our free sample</td><td data-label="What you get">18 sprites, CC0</td><td data-label="Better at">Raised ground, matching props and pivot data</td></tr></tbody></table></div></div></section>
+<section><h2><span>Full sets</span></h2><div class="win"><header><i class="box"></i><span class="label">free-isometric-tiles</span><i class="stripe"></i></header><div class="text"><p>The free sample has just one shore piece and one oasis edge, enough to see the style but not to build a whole coast. <a href="../iso-tiles/">ISO TILES</a> has 160 sprites, with 72 transition pieces for shores, sand, oasis water and roads, plus cliffs, ramps, props and houses, for $5.99. There are also <a href="../iso-tiles-winter/">winter</a>, <a href="../iso-tiles-pixel/">pixel art</a> and <a href="../iso-tiles-3d/">3D</a> sets.</p></div></div></section>
+<section class="qa"><h2><span>Questions</span></h2><div class="win"><header><i class="box"></i><span class="label">questions</span><i class="stripe"></i></header><div class="text"><h3>Can I use these tiles in a commercial game?</h3><p>Yes. The free samples are CC0, with no credit needed. The paid packs also allow commercial games, but you may not resell the art or train AI on it.</p><h3>What tile size do I set?</h3><p>128 x 64 for the standard sprites, or 256 x 128 for the large ones. For the large set, also double the region size and Texture Origin.</p><h3>Why are there gaps or jagged steps between tiles?</h3><p>Check that the tile size is 128 x 64, not the image size, and that every ground tile has the same Texture Origin.</p><h3>Why does my pixel art look blurry?</h3><p>Set the texture filter to Nearest and zoom by whole numbers.</p><h3>Are there characters or animations?</h3><p>No. The packs contain ground, props and buildings. The pixel pack adds a water shimmer.</p></div></div></section>
+<footer><p>Another question? Write to <a href="mailto:p2xlab@gmail.com">p2xlab@gmail.com</a>. Updated 27 December 2026. P2X Lab is not affiliated with the Godot project. <a href="/privacy/">Privacy</a></p></footer>
+</main>
+<script>if (self === top && location.hostname === 'lab.p2x.lol') { const s = document.createElement('script'); s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.setAttribute('data-cf-beacon', '{"token": "1e3efc18407a49f88e56f3c000e03eb7"}'); document.body.append(s); }</script>
+</body>
+</html>

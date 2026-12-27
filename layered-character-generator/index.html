@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generate characters from PNG layers without code, free in the browser</title>
+<meta name="description" content="Put each body part in its own folder, set how rare it is, and export unique characters as PNG files or a sprite sheet. No code, and your art is not uploaded.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://lab.p2x.lol/layered-character-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="P2X Lab">
+<meta property="og:title" content="Generate characters from PNG layers without code, free in the browser">
+<meta property="og:description" content="Put each body part in its own folder, set how rare it is, and export unique characters as PNG files or a sprite sheet. No code, and your art is not uploaded.">
+<meta property="og:url" content="https://lab.p2x.lol/layered-character-generator/">
+<meta property="og:image" content="https://lab.p2x.lol/img/variant-forge.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM2 4h1v1H2zM1 5h1v1H1zM4 6h3v1H4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many different characters can I make?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the number of choices in each layer. Five bodies, four faces and six hats give 120 before rules or empty slots. The app tells you the total before you generate."}}, {"@type": "Question", "name": "Does it draw the art for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. You bring the parts. The sample characters are public domain, so you can practise with them."}}, {"@type": "Question", "name": "My parts are in the wrong place. Why?", "acceptedAnswer": {"@type": "Answer", "text": "The images are probably different sizes. Layers are drawn from the top-left corner without resizing, so export every part on the same canvas."}}, {"@type": "Question", "name": "Can I use the characters in a game I sell?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. What you make from your own art is yours, and no credit is needed."}}, {"@type": "Question", "name": "Is there any AI in it?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only combines the pictures you give it."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "P2X Lab", "item": "https://lab.p2x.lol/"}, {"@type": "ListItem", "position": 2, "name": "Generate many characters from PNG layers, without code", "item": "https://lab.p2x.lol/layered-character-generator/"}]}]}</script>
+<style>
+/* 1-bit ink on paper, notched pixel windows and dotted rules: the look of Glyphcast. System fonts only. */
+:root { --paper: #fff; --ink: #000; --muted: #595959; --dot: #e4e4e4; }
+@media (prefers-color-scheme: dark) { :root { --paper: #121212; --ink: #e9e9e6; --muted: #a3a39f; --dot: #262626; } }
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 15px/1.55 ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; color: var(--ink); overflow-wrap: break-word;
+  background: conic-gradient(var(--dot) 25%, transparent 0 50%, var(--dot) 0 75%, transparent 0) 0 0 / 4px 4px var(--paper); }
+main { width: min(100% - 32px, 1016px); margin: 0 auto; padding: 40px 0 56px; }
+h1, h2, h3, p { margin: 0; font-size: 1em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.win { background: var(--paper); box-shadow: 0 -1px 0 0 var(--ink), 0 1px 0 0 var(--ink), -1px 0 0 0 var(--ink), 1px 0 0 0 var(--ink), 3px 3px 0 -1px var(--ink); }
+.win > header { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 6px; border-bottom: 1px solid var(--ink); }
+.box { flex: none; width: 11px; height: 11px; border: 1px solid var(--ink); }
+.stripe { flex: 1; min-width: 12px; height: 11px; background: repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 2px); }
+header h3, header .label { flex: none; max-width: 86%; padding: 0 6px; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hero .in { padding: 32px 28px 28px; }
+.logo { display: block; width: 296px; max-width: 100%; height: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.intro { margin-top: 24px; font-size: 17px; max-width: 56ch; }
+nav { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; text-transform: uppercase; letter-spacing: .08em; }
+form { margin-top: 24px; display: flex; gap: 10px; border: 1px solid var(--ink); padding: 9px 12px; }
+form:focus-within { outline: 1px solid var(--ink); }
+input { flex: 1; min-width: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; padding: 0; outline: none; }
+input::placeholder { color: var(--muted); opacity: 1; }
+#say { white-space: pre-wrap; overflow-x: auto; }
+#say:not(:empty) { margin-top: 14px; }
+section { margin-top: 48px; scroll-margin-top: 16px; }
+h2 { border-bottom: 1px dotted var(--ink); margin-bottom: 24px; }
+h2 span { display: inline-block; padding: 3px 12px; background: var(--ink); color: var(--paper); text-transform: uppercase; letter-spacing: .08em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, 320px); gap: 28px; }
+article { display: flex; flex-direction: column; width: 320px; max-width: 100%; scroll-margin: 60px; }
+.shot, .shot:hover { display: block; aspect-ratio: 4 / 3; border-bottom: 1px solid var(--ink); background: #000; }
+.shot img { display: block; width: 100%; height: 100%; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; }
+.price { font-weight: 700; }
+.links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.main { padding: 5px 12px; background: var(--ink); color: var(--paper); text-decoration: none; }
+.main:hover { background: var(--paper); color: var(--ink); outline: 1px solid var(--ink); }
+.soon { color: var(--muted); }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px dotted var(--ink); }
+footer p { display: inline; background: var(--paper); }
+@media (max-width: 719px) { main { padding-top: 20px; } .hero .in { padding: 24px 18px 20px; } .grid { justify-content: center; } }
+@media (max-width: 351px) { .grid { grid-template-columns: 100%; } }
+
+.path { margin: 0 0 20px; } .path span, .path a { background: var(--paper); }
+.path a:hover { background: var(--ink); }
+.hero h1 { font-size: 26px; line-height: 1.25; max-width: 40ch; text-wrap: balance; }
+.hero .split { display: flex; flex-wrap: wrap; gap: 24px 40px; } .split > div { flex: 1 1 340px; } .split > img { flex: none; width: 320px; max-width: 100%; height: auto; align-self: flex-start; border: 1px solid var(--ink); }
+.hero .intro { margin-top: 14px; } .hero .price { margin-top: 18px; font-size: 17px; } .hero .links { margin-top: 0; padding-top: 14px; }
+.media { display: grid; gap: 24px; margin-top: 28px; }
+@media (min-width: 860px) { .media { grid-template-columns: 1fr 1fr; } .media > :first-child, .media > .sound:nth-last-child(1):nth-child(odd) { grid-column: 1 / -1; } .media:has(> .sound:first-child:not(:only-child)) > :first-child { grid-column: auto; } }
+figure { margin: 0; } figure img, figure video { display: block; width: 100%; height: auto; background: #000; }
+figcaption { padding: 8px 14px; border-top: 1px solid var(--ink); }
+.sound { padding: 12px 14px 14px; } .sound p { margin-bottom: 8px; } audio { display: block; width: 100%; }
+.text { padding: 20px 24px 22px; } .text ul { margin: 0; padding-left: 2ch; list-style: "- "; } .text li { padding-left: 0; margin: 0 0 6px; max-width: 74ch; }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; } dt, dd { margin: 0; padding: 7px 0; border-top: 1px dotted var(--ink); } dt { font-weight: 700; padding-right: 28px; }
+dt:first-of-type, dd:first-of-type { border-top: 0; }
+.qa h3 { margin-top: 22px; } .qa h3:first-child { margin-top: 0; } .qa p { margin-top: 4px; max-width: 74ch; }
+.more { margin-top: 28px; } .more .text { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .more p { flex: 1 1 40ch; }
+@media (max-width: 719px) { .hero h1 { font-size: 21px; } .text { padding: 16px 16px 18px; } dl { grid-template-columns: 1fr; } dd { border-top: 0; padding-top: 0; } }
+
+.text p { margin: 0 0 10px; max-width: 74ch; } .text p:last-child { margin-bottom: 0; }
+.text ol { margin: 0 0 10px; padding-left: 3ch; } .text ol li { margin: 0 0 6px; max-width: 72ch; }
+.text ul { margin-bottom: 10px; } .text > :last-child { margin-bottom: 0; }
+code { overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 12px; } th, td { text-align: left; vertical-align: top; padding: 7px 18px 7px 0; border-top: 1px dotted var(--ink); }
+thead th { border-top: 0; }
+@media (max-width: 719px) { thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } table, tbody, tr, td { display: block; } tr { border-top: 1px dotted var(--ink); padding: 7px 0; }
+  td { border: 0; padding: 1px 0; } td:first-child { font-weight: 700; } td:not(:first-child)::before { content: attr(data-label) ": "; color: var(--muted); } }
+
+.embed { margin-top: 28px; } .embed iframe { display: block; width: 100%; height: 640px; border: 0; background: var(--paper); }
+.embed p { padding: 10px 14px; border-top: 1px solid var(--ink); }
+.maker iframe { height: 760px; }
+@media (max-width: 719px) { .embed iframe { height: 520px; } .maker iframe { height: 620px; } }
+@media (min-width: 860px) { .media > figure:last-child:nth-child(even) { grid-column: 1 / -1; } }
+.pair { display: grid; gap: 24px; margin-top: 28px; }
+@media (min-width: 860px) { .pair { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<p class="path"><a href="../">P2X Lab</a><span> / <a href="../#apps">Windows apps</a></span></p>
+<div class="win hero"><header><i class="box"></i><span class="label">layered-character-generator</span><i class="stripe"></i></header><div class="in">
+<h1>Generate many characters from PNG layers, without code</h1>
+<p class="intro">Sort your PNG parts into one folder per layer, load the folder into Variant Forge, press Generate and export. The free web version needs no install and exports up to 30 characters at a time.</p><p class="links"><span><a class="main" href="https://p2xstudio.itch.io/variant-forge-free">Open Variant Forge free</a></span> · runs in your browser, your images are not uploaded</p>
+</div></div>
+<div class="media one"><figure class="win"><img src="../img/pages/variant-forge-0.webp" width="1600" height="900" alt="Generating characters in Variant Forge"><figcaption>Generating characters in Variant Forge</figcaption></figure></div>
+<section><h2><span>Prepare your layers</span></h2><div class="win"><header><i class="box"></i><span class="label">layered-character-generator</span><i class="stripe"></i></header><div class="text"><p>Draw every part on a canvas of the same size with a transparent background, so the eyes land where the face is. Then name the folders in stacking order, bottom first:</p><ul><li><code>layers/01_Background/Blue#50.png</code></li><li><code>layers/02_Body/Green#30.png</code></li><li><code>layers/03_Hat/Crown#1.png</code></li></ul><p>The number after <code>#</code> sets how common a part is within its folder. A part with 1 next to a part with 50 will be rare.</p></div></div></section>
+<section><h2><span>Make the characters</span></h2><div class="win"><header><i class="box"></i><span class="label">layered-character-generator</span><i class="stripe"></i></header><div class="text"><ol><li>Open the tool and press <strong>Load sample</strong> to see how it behaves.</li><li>Press <strong>Pick layers folder</strong> and choose your <code>layers</code> folder.</li><li>In the <strong>Layers</strong> tab, check the order and the rarity percentages. Give optional layers, such as hats, a chance of being empty.</li><li>In the <strong>Rules</strong> tab, block clashes. &quot;A excludes B&quot; keeps a helmet and a crown apart. &quot;A requires B&quot; and &quot;A forces B&quot; tie parts together.</li><li>Enter a count and press <strong>Generate</strong>.</li><li>Click a result to see its parts. Lock the ones you like, then generate the rest again.</li><li>In the <strong>Export</strong> tab, save one PNG per character, or a sprite sheet with an <code>atlas.json</code> for a game engine. You can also save a <code>traits.csv</code> table and a rarity report.</li></ol><p>The same seed and settings give the same set again, without duplicates. Save the project so you can come back to it. For pixel art, choose the Nearest scaling option so edges stay sharp.</p><p>Some browsers block the folder picker inside an itch.io page. If yours does, use Microsoft Edge, where the tool was tested, or get the free Windows app from the <a href="../variant-forge/">Variant Forge page</a>.</p></div></div></section>
+<section><h2><span>Other ways to do it</span></h2><div class="win"><header><i class="box"></i><span class="label">layered-character-generator</span><i class="stripe"></i></header><div class="text"><table><thead><tr><th>Tool</th><th>Cost</th><th>Better at</th><th>Limit</th></tr></thead><tbody><tr><td data-label="Tool">Variant Forge free</td><td data-label="Cost">Free</td><td data-label="Better at">Rules, rarity and sprite sheets without code</td><td data-label="Limit">30 per export</td></tr><tr><td data-label="Tool"><a href="https://github.com/HashLips/hashlips_art_engine">HashLips Art Engine</a></td><td data-label="Cost">Free, open source (MIT)</td><td data-label="Better at">No export cap, easy to script</td><td data-label="Limit">Needs Node.js, a terminal and a settings file</td></tr><tr><td data-label="Tool"><a href="https://www.genfty.com/">Genfty</a></td><td data-label="Cost">First 100 free, then $1 per 100</td><td data-label="Better at">More than three times our free batch, and it accepts PSD files</td><td data-label="Limit">You pay for bigger sets</td></tr><tr><td data-label="Tool"><a href="https://madhoux.itch.io/madhoux-avatar-nft-maker">Madhoux Avatar Maker</a></td><td data-label="Cost">Free, full version from $2</td><td data-label="Better at">SVG and TIFF export</td><td data-label="Limit">Free bulk mode: 3 layers with 3 variants each</td></tr><tr><td data-label="Tool"><a href="https://liberatedpixelcup.github.io/Universal-LPC-Spritesheet-Character-Generator/">LPC Character Generator</a></td><td data-label="Cost">Free</td><td data-label="Better at">Comes with pixel art, so you draw nothing</td><td data-label="Limit">Built around its own art, and you must credit the artists</td></tr></tbody></table><p>If you are happy with a terminal and want thousands of images for nothing, HashLips is the better choice. Variant Forge reads the same folder layout, so you can switch either way without renaming files.</p></div></div></section>
+<section><h2><span>More than 30 at a time</span></h2><div class="win"><header><i class="box"></i><span class="label">layered-character-generator</span><i class="stripe"></i></header><div class="text"><p><a href="../variant-forge/">Variant Forge Pro</a> removes the 30 limit and adds NFT metadata export. It is $9.99, paid once, on Windows.</p></div></div></section>
+<section class="qa"><h2><span>Questions</span></h2><div class="win"><header><i class="box"></i><span class="label">questions</span><i class="stripe"></i></header><div class="text"><h3>How many different characters can I make?</h3><p>Multiply the number of choices in each layer. Five bodies, four faces and six hats give 120 before rules or empty slots. The app tells you the total before you generate.</p><h3>Does it draw the art for me?</h3><p>No. You bring the parts. The sample characters are public domain, so you can practise with them.</p><h3>My parts are in the wrong place. Why?</h3><p>The images are probably different sizes. Layers are drawn from the top-left corner without resizing, so export every part on the same canvas.</p><h3>Can I use the characters in a game I sell?</h3><p>Yes. What you make from your own art is yours, and no credit is needed.</p><h3>Is there any AI in it?</h3><p>No. It only combines the pictures you give it.</p></div></div></section>
+<footer><p>Another question? Write to <a href="mailto:p2xlab@gmail.com">p2xlab@gmail.com</a>. Updated 27 December 2026. <a href="/privacy/">Privacy</a></p></footer>
+</main>
+<script>if (self === top && location.hostname === 'lab.p2x.lol') { const s = document.createElement('script'); s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.setAttribute('data-cf-beacon', '{"token": "1e3efc18407a49f88e56f3c000e03eb7"}'); document.body.append(s); }</script>
+</body>
+</html>

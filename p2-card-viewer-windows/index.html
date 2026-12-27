@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>View and back up Panasonic P2 card files on Windows, free</title>
+<meta name="description" content="How to copy a P2 card safely, play its MXF clips on Windows and check the backup, using free tools: ClipDeck, Panasonic P2 Viewer Plus and File Explorer.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://lab.p2x.lol/p2-card-viewer-windows/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="P2X Lab">
+<meta property="og:title" content="View and back up Panasonic P2 card files on Windows, free">
+<meta property="og:description" content="How to copy a P2 card safely, play its MXF clips on Windows and check the backup, using free tools: ClipDeck, Panasonic P2 Viewer Plus and File Explorer.">
+<meta property="og:url" content="https://lab.p2x.lol/p2-card-viewer-windows/">
+<meta property="og:image" content="https://lab.p2x.lol/img/clipdeck.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM2 4h1v1H2zM1 5h1v1H1zM4 6h3v1H4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I copy only the video MXF files?", "acceptedAnswer": {"@type": "Answer", "text": "No. You would lose the sound and the information that ties each clip together. Copy the whole set."}}, {"@type": "Question", "name": "Do I need the camera to view the clips?", "acceptedAnswer": {"@type": "Answer", "text": "No. A card reader works, and a folder you copied earlier needs no card at all."}}, {"@type": "Question", "name": "Can I put two cards in one folder?", "acceptedAnswer": {"@type": "Answer", "text": "Keep them apart. Clips from different cards can share a name."}}, {"@type": "Question", "name": "How do I know the backup is good?", "acceptedAnswer": {"@type": "Answer", "text": "Open the backup itself, not the card, then check the clip count and play clips from it."}}, {"@type": "Question", "name": "Is ClipDeck made by Panasonic?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an independent app from P2X Lab."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "P2X Lab", "item": "https://lab.p2x.lol/"}, {"@type": "ListItem", "position": 2, "name": "View and back up P2 card files on Windows", "item": "https://lab.p2x.lol/p2-card-viewer-windows/"}]}]}</script>
+<style>
+/* 1-bit ink on paper, notched pixel windows and dotted rules: the look of Glyphcast. System fonts only. */
+:root { --paper: #fff; --ink: #000; --muted: #595959; --dot: #e4e4e4; }
+@media (prefers-color-scheme: dark) { :root { --paper: #121212; --ink: #e9e9e6; --muted: #a3a39f; --dot: #262626; } }
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 15px/1.55 ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; color: var(--ink); overflow-wrap: break-word;
+  background: conic-gradient(var(--dot) 25%, transparent 0 50%, var(--dot) 0 75%, transparent 0) 0 0 / 4px 4px var(--paper); }
+main { width: min(100% - 32px, 1016px); margin: 0 auto; padding: 40px 0 56px; }
+h1, h2, h3, p { margin: 0; font-size: 1em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.win { background: var(--paper); box-shadow: 0 -1px 0 0 var(--ink), 0 1px 0 0 var(--ink), -1px 0 0 0 var(--ink), 1px 0 0 0 var(--ink), 3px 3px 0 -1px var(--ink); }
+.win > header { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 6px; border-bottom: 1px solid var(--ink); }
+.box { flex: none; width: 11px; height: 11px; border: 1px solid var(--ink); }
+.stripe { flex: 1; min-width: 12px; height: 11px; background: repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 2px); }
+header h3, header .label { flex: none; max-width: 86%; padding: 0 6px; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hero .in { padding: 32px 28px 28px; }
+.logo { display: block; width: 296px; max-width: 100%; height: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.intro { margin-top: 24px; font-size: 17px; max-width: 56ch; }
+nav { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; text-transform: uppercase; letter-spacing: .08em; }
+form { margin-top: 24px; display: flex; gap: 10px; border: 1px solid var(--ink); padding: 9px 12px; }
+form:focus-within { outline: 1px solid var(--ink); }
+input { flex: 1; min-width: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; padding: 0; outline: none; }
+input::placeholder { color: var(--muted); opacity: 1; }
+#say { white-space: pre-wrap; overflow-x: auto; }
+#say:not(:empty) { margin-top: 14px; }
+section { margin-top: 48px; scroll-margin-top: 16px; }
+h2 { border-bottom: 1px dotted var(--ink); margin-bottom: 24px; }
+h2 span { display: inline-block; padding: 3px 12px; background: var(--ink); color: var(--paper); text-transform: uppercase; letter-spacing: .08em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, 320px); gap: 28px; }
+article { display: flex; flex-direction: column; width: 320px; max-width: 100%; scroll-margin: 60px; }
+.shot, .shot:hover { display: block; aspect-ratio: 4 / 3; border-bottom: 1px solid var(--ink); background: #000; }
+.shot img { display: block; width: 100%; height: 100%; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; }
+.price { font-weight: 700; }
+.links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.main { padding: 5px 12px; background: var(--ink); color: var(--paper); text-decoration: none; }
+.main:hover { background: var(--paper); color: var(--ink); outline: 1px solid var(--ink); }
+.soon { color: var(--muted); }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px dotted var(--ink); }
+footer p { display: inline; background: var(--paper); }
+@media (max-width: 719px) { main { padding-top: 20px; } .hero .in { padding: 24px 18px 20px; } .grid { justify-content: center; } }
+@media (max-width: 351px) { .grid { grid-template-columns: 100%; } }
+
+.path { margin: 0 0 20px; } .path span, .path a { background: var(--paper); }
+.path a:hover { background: var(--ink); }
+.hero h1 { font-size: 26px; line-height: 1.25; max-width: 40ch; text-wrap: balance; }
+.hero .split { display: flex; flex-wrap: wrap; gap: 24px 40px; } .split > div { flex: 1 1 340px; } .split > img { flex: none; width: 320px; max-width: 100%; height: auto; align-self: flex-start; border: 1px solid var(--ink); }
+.hero .intro { margin-top: 14px; } .hero .price { margin-top: 18px; font-size: 17px; } .hero .links { margin-top: 0; padding-top: 14px; }
+.media { display: grid; gap: 24px; margin-top: 28px; }
+@media (min-width: 860px) { .media { grid-template-columns: 1fr 1fr; } .media > :first-child, .media > .sound:nth-last-child(1):nth-child(odd) { grid-column: 1 / -1; } .media:has(> .sound:first-child:not(:only-child)) > :first-child { grid-column: auto; } }
+figure { margin: 0; } figure img, figure video { display: block; width: 100%; height: auto; background: #000; }
+figcaption { padding: 8px 14px; border-top: 1px solid var(--ink); }
+.sound { padding: 12px 14px 14px; } .sound p { margin-bottom: 8px; } audio { display: block; width: 100%; }
+.text { padding: 20px 24px 22px; } .text ul { margin: 0; padding-left: 2ch; list-style: "- "; } .text li { padding-left: 0; margin: 0 0 6px; max-width: 74ch; }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; } dt, dd { margin: 0; padding: 7px 0; border-top: 1px dotted var(--ink); } dt { font-weight: 700; padding-right: 28px; }
+dt:first-of-type, dd:first-of-type { border-top: 0; }
+.qa h3 { margin-top: 22px; } .qa h3:first-child { margin-top: 0; } .qa p { margin-top: 4px; max-width: 74ch; }
+.more { margin-top: 28px; } .more .text { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .more p { flex: 1 1 40ch; }
+@media (max-width: 719px) { .hero h1 { font-size: 21px; } .text { padding: 16px 16px 18px; } dl { grid-template-columns: 1fr; } dd { border-top: 0; padding-top: 0; } }
+
+.text p { margin: 0 0 10px; max-width: 74ch; } .text p:last-child { margin-bottom: 0; }
+.text ol { margin: 0 0 10px; padding-left: 3ch; } .text ol li { margin: 0 0 6px; max-width: 72ch; }
+.text ul { margin-bottom: 10px; } .text > :last-child { margin-bottom: 0; }
+code { overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 12px; } th, td { text-align: left; vertical-align: top; padding: 7px 18px 7px 0; border-top: 1px dotted var(--ink); }
+thead th { border-top: 0; }
+@media (max-width: 719px) { thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } table, tbody, tr, td { display: block; } tr { border-top: 1px dotted var(--ink); padding: 7px 0; }
+  td { border: 0; padding: 1px 0; } td:first-child { font-weight: 700; } td:not(:first-child)::before { content: attr(data-label) ": "; color: var(--muted); } }
+
+.embed { margin-top: 28px; } .embed iframe { display: block; width: 100%; height: 640px; border: 0; background: var(--paper); }
+.embed p { padding: 10px 14px; border-top: 1px solid var(--ink); }
+.maker iframe { height: 760px; }
+@media (max-width: 719px) { .embed iframe { height: 520px; } .maker iframe { height: 620px; } }
+@media (min-width: 860px) { .media > figure:last-child:nth-child(even) { grid-column: 1 / -1; } }
+.pair { display: grid; gap: 24px; margin-top: 28px; }
+@media (min-width: 860px) { .pair { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<p class="path"><a href="../">P2X Lab</a><span> / <a href="../#apps">Windows apps</a></span></p>
+<div class="win hero"><header><i class="box"></i><span class="label">p2-card-viewer-windows</span><i class="stripe"></i></header><div class="in">
+<h1>View and back up P2 card files on Windows</h1>
+<p class="intro">Copy the whole <code>CONTENTS</code> folder and the <code>LASTCLIP.TXT</code> file from the card into a folder of their own, then open that folder in a P2 viewer. ClipDeck is a free one that shows each clip as a thumbnail and plays it with sound.</p><p class="links"><span><a class="main" href="../clipdeck/">Get ClipDeck free for Windows</a></span> · from the Microsoft Store, no account, no watermark</p>
+</div></div>
+<div class="media one"><figure class="win"><img src="../img/pages/clipdeck-0.webp" width="800" height="450" alt="ClipDeck on Windows"><figcaption>ClipDeck on Windows</figcaption></figure></div>
+<section><h2><span>Why the whole folder</span></h2><div class="win"><header><i class="box"></i><span class="label">p2-card-viewer-windows</span><i class="stripe"></i></header><div class="text"><p>A P2 clip is not one file. The picture is an MXF file in one folder, the audio channels are separate MXF files in another, and XML files and thumbnails sit beside them. Panasonic&#x27;s <a href="https://eww.pass.panasonic.co.jp/pro-av/support/content/faq/EN/p2card_handling_en.htm">handling guide</a> says to move <code>CONTENTS</code> and <code>LASTCLIP.TXT</code> together as a set, and not to copy single files out of <code>CONTENTS</code>.</p></div></div></section>
+<section><h2><span>Copy and check a card</span></h2><div class="win"><header><i class="box"></i><span class="label">p2-card-viewer-windows</span><i class="stripe"></i></header><div class="text"><ol><li>Connect the card with a card reader, or connect the camera over USB.</li><li>On your PC, make a new folder for this card. Put the date and card number in its name.</li><li>In File Explorer, copy <code>CONTENTS</code> and <code>LASTCLIP.TXT</code> into that folder. Do not rename or rearrange anything inside <code>CONTENTS</code>.</li><li>Open ClipDeck. If the copied folder is not listed, choose <strong>Add folder…</strong> and pick it.</li><li>Compare the number of clips with the card, and play a few, including the longest one.</li><li>Copy the folder to a second drive before you reuse the card.</li></ol><p>Use a separate folder for every card. Panasonic warns that clips with the same name can otherwise overwrite each other. It also says to format cards on a P2 device or in P2 Viewer Plus.</p><p>If Windows does not show the card at all, the P2 driver from Panasonic may be missing.</p></div></div></section>
+<section><h2><span>Back up from inside ClipDeck</span></h2><div class="win"><header><i class="box"></i><span class="label">p2-card-viewer-windows</span><i class="stripe"></i></header><div class="text"><p><strong>Back up…</strong> copies the selected clips, or all clips when none are selected, into a new P2 folder on a fixed drive, not a card or USB stick. All files of each clip travel together and the copies are verified.</p><p>This is a copy of the clips, not of the whole card. It does not copy <code>LASTCLIP.TXT</code> or the <code>AVCLIP</code> folder that some cards have inside <code>CONTENTS</code>. Keep your File Explorer copy as the full backup.</p></div></div></section>
+<section><h2><span>Which tool to use</span></h2><div class="win"><header><i class="box"></i><span class="label">p2-card-viewer-windows</span><i class="stripe"></i></header><div class="text"><table><thead><tr><th>Tool</th><th>Cost</th><th>Better at</th><th>Limit</th></tr></thead><tbody><tr><td data-label="Tool">ClipDeck</td><td data-label="Cost">Free</td><td data-label="Better at">Thumbnails, sound from all channels, verified clip copies, editing</td><td data-label="Limit">Its backup copies clips, not the whole card</td></tr><tr><td data-label="Tool"><a href="https://pro-av.panasonic.net/en/software/p2viewerplus/">P2 Viewer Plus</a></td><td data-label="Cost">Free viewer, paid ingest add-on</td><td data-label="Better at">Panasonic&#x27;s own tool: metadata editing, writing back and formatting cards</td><td data-label="Limit">The free version copies chosen clips, not a whole card</td></tr><tr><td data-label="Tool">File Explorer</td><td data-label="Cost">Built into Windows</td><td data-label="Better at">A plain copy of the folders exactly as they are</td><td data-label="Limit">No playback and no P2 check</td></tr></tbody></table><p>Panasonic&#x27;s <a href="https://eww.pass.panasonic.co.jp/pro-av/support/content/download/EN/ep2main/p2view_plus_e.htm">system requirements</a> for P2 Viewer Plus include Windows 10 Pro 64-bit and Windows 11 Pro, and its <a href="https://eww.pass.panasonic.co.jp/pro-av/support/content/download/EN/ep2main/win_li_p2vplus_e.htm">download page</a> says MPC-BE and LAV filters need to be installed. Its paid ingest function copies whole cards with verification and logs. If you need to put clips back on a card, Panasonic says to use P2 Viewer Plus.</p></div></div></section>
+<section><h2><span>Then cut it in the same app</span></h2><div class="win"><header><i class="box"></i><span class="label">p2-card-viewer-windows</span><i class="stripe"></i></header><div class="text"><p><a href="../clipdeck/">ClipDeck</a> is also a free video editor. Send clips from the library to the timeline, add titles and captions, and export an MP4. Editing does not change your original clips.</p></div></div></section>
+<section class="qa"><h2><span>Questions</span></h2><div class="win"><header><i class="box"></i><span class="label">questions</span><i class="stripe"></i></header><div class="text"><h3>Can I copy only the video MXF files?</h3><p>No. You would lose the sound and the information that ties each clip together. Copy the whole set.</p><h3>Do I need the camera to view the clips?</h3><p>No. A card reader works, and a folder you copied earlier needs no card at all.</p><h3>Can I put two cards in one folder?</h3><p>Keep them apart. Clips from different cards can share a name.</p><h3>How do I know the backup is good?</h3><p>Open the backup itself, not the card, then check the clip count and play clips from it.</p><h3>Is ClipDeck made by Panasonic?</h3><p>No. It is an independent app from P2X Lab.</p></div></div></section>
+<footer><p>Another question? Write to <a href="mailto:p2xlab@gmail.com">p2xlab@gmail.com</a>. Updated 27 December 2026. P2 is a trademark of Panasonic Holdings Corporation. P2X Lab is not affiliated with Panasonic. <a href="/privacy/">Privacy</a></p></footer>
+</main>
+<script>if (self === top && location.hostname === 'lab.p2x.lol') { const s = document.createElement('script'); s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.setAttribute('data-cf-beacon', '{"token": "1e3efc18407a49f88e56f3c000e03eb7"}'); document.body.append(s); }</script>
+</body>
+</html>
